@@ -1,0 +1,5 @@
+backup/*
+build/*
+dist/*
+__pycache__/*
+*_Final_Output.csv
