@@ -55,7 +55,8 @@ class MapView(QGraphicsView):
             marker.setPos(px, py)
             self.scene.addItem(marker)
 
-    def add_marker(self, lat, lon): #add a marker to the list
+    def add_marker(self, latlon): #add a marker to the list
+        lat,lon = latlon
         self._markers.append((lat, lon))
         px, py = self._latlon_to_scene(lat, lon)
         marker = QGraphicsEllipseItem(-5, -5, 10, 10)
