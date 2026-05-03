@@ -5,9 +5,37 @@ from PyQt5.QtCore import Qt
 import sys, os, csv
 import pandas as pd
 from pyproj import CRS, Transformer
+from force_sherd import ForceTypePopup
+import ast
+from datetime import datetime
+from translator import tr
 
 allOccurences = pd.DataFrame()
 
+def load_preferences(): #will retrieve some custom setting from a conf file, that the users may want to change (e.g. presence of some features, colors, ...)
+    config = {}
+    with open("resources/data/preferences.conf", "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if len(line)>0 and not line.startswith("#"): #not a comment or empty line
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip()
+                config[key] = ast.literal_eval(value)
+    return config
+
+config = load_preferences()
+print(config)
+
+alternativeLogFile = config["alternativeLogFile"] #if main log file has a right access issue, create a specific alternative log file
+finalFile = config["finalFile"] #suffix of the files to be merged
+
+
+with open("resources/data/sizes.conf", "r") as sizeFile: #adding the sizes to be displayed
+    sizeSherd = dict(line.strip().split(':', 1) for line in sizeFile)
+
+
+#TODO replace the output file with finalFile
 
 def LambertToGPS(x,y,z):
     # Define CRS: Lambert-93 (EPSG:2154) → WGS84 (EPSG:4326)
@@ -18,6 +46,20 @@ def LambertToGPS(x,y,z):
     return(lat,lon)
 
 
+def writeLogs(stringToLog): #will handle most of the logging
+    global alternativeLogFile
+    try:
+        with open("logs.txt", "a") as logFile:
+            logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+stringToLog)
+    except: #if there is an error with the normal log file
+        if alternativeLogFile == "": #create the alternative log file if it doesn't exist already
+            alternativeLogFile = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"logs.txt"
+            with open(alternativeLogFile, "w") as logFile:
+                logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"Error writing to main file (to be investigated); resorting to alternative logFile")
+        with open(alternativeLogFile, "a") as logFile:
+            logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+stringToLog)
+
+
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -25,99 +67,129 @@ class MainWindow(QMainWindow):
         central = QWidget()
         self.setCentralWidget(central)
         
-        layout = QGridLayout(central)
+        self.layout = QGridLayout(central)
         self.view = MapView("resources/tiles")
         self.view.recenter_map()
-        #self.view.setMinimumSize(200, 200)  # width,height
-        
 
-        tableLayout = QGridLayout()
-        foundOccurences = mergeOccurences("1010") #TODO replace 1010 with an actual argument
+        self.tableLayout = QGridLayout()
+
+        self.layout.addWidget(self.view, 0, 2)
+        
+        self.OSMcopyright = QLabel(self)
+        self.OSMcopyright.setText("Map from OpenStreetMap: https://www.openstreetmap.org/copyright")
+        self.OSMcopyright.setStyleSheet("font: 7pt")
+        self.OSMcopyright.setAlignment(Qt.AlignRight | Qt.AlignTop)
+        self.layout.addWidget(self.OSMcopyright, 1, 2)
+
+        self.layout.setColumnStretch(0, 3)
+        self.layout.setColumnStretch(1, 1)
+
+        self.layout.setRowStretch(0, 1)
+        self.layout.setRowStretch(1, 3)
+
+        self.layout.setColumnStretch(0, 2)
+        self.layout.setColumnStretch(1, 3)
+        self.layout.setColumnStretch(2, 5)
+
+        self.layout.addLayout(self.tableLayout, 1, 0, 1, 3)
+        self.previewLab = QLabel(self)
+        preview = QPixmap("resources/media/empty.png") #TODO manage unavailable picture
+        self.previewLab.setPixmap(preview)
+        self.layout.addWidget(self.previewLab, 0, 0)
+        
+        middleTopLayout = QGridLayout()
+        
+        self.details = QLabel(self)
+        detailTxt = ""
+        self.details.setText(detailTxt)
+        self.details.setStyleSheet("font: 18pt")
+        
+        alreadyFound = QLabel(self)
+        alreadyFound.setText(tr("alreadyFound"))
+        alreadyFound.setStyleSheet("font: 14pt")
+        
+        self.showTypes = QPushButton(self)
+        typesIcon = QPixmap("resources/media/magnifier.png")
+        self.showTypes.setIcon(QIcon(typesIcon))
+        self.showTypes.clicked.connect(self.force_finder)
+        
+        self.viewedType = QLabel(self)
+        self.viewedType.setText(tr("chooseRight"))
+        
+        middleTopLayout.addWidget(self.details, 2, 0)
+        middleTopLayout.addWidget(alreadyFound, 3, 0)
+        middleTopLayout.addWidget(self.showTypes, 0, 1)
+        middleTopLayout.addWidget(self.viewedType, 0, 0)
+        
+        self.layout.addLayout(middleTopLayout, 0, 1)
+
+        self.update_layout("9999")
+
+
+    def update_layout(self, dieCode):
+        #clear tableLayout
+        while self.tableLayout.count():
+            item = self.tableLayout.takeAt(0)
+            if item.widget():
+                item.widget().deleteLater()
+
+        self.view.clear_markers()
+        self.view.recenter_map()
+
+        foundOccurences = mergeOccurences(dieCode)
         numOcc = len(foundOccurences)
 
         uniqueLambert = list({(x[12], x[13], x[14]) for x in foundOccurences})
         for coord in uniqueLambert: #add a marker to the Lambert coordinates of a site
             self.view.add_marker(LambertToGPS(coord[0], coord[1], coord[2]))
 
-
-        
-        layout.addWidget(self.view, 0, 2)
-        
-        
-        self.OSMcopyright = QLabel(self)
-        self.OSMcopyright.setText("Map from OpenStreetMap: https://www.openstreetmap.org/copyright")
-        self.OSMcopyright.setStyleSheet("font: 7pt")
-        self.OSMcopyright.setAlignment(Qt.AlignRight | Qt.AlignTop)
-        layout.addWidget(self.OSMcopyright, 1, 2)
-
-        
-        layout.setColumnStretch(0, 3)
-        layout.setColumnStretch(1, 1)
-
-        layout.setRowStretch(0, 1)
-        layout.setRowStretch(1, 3)
-
-        # Optional: remove margins
-        #layout.setContentsMargins(0, 0, 0, 0)
-        
-        #layout.addWidget(QLabel("Bottom label (outside component)"))
-        
-        
-        layout.setColumnStretch(0, 2)
-        layout.setColumnStretch(1, 3)
-        layout.setColumnStretch(2, 5)
-
-
         for i in range(numOcc):
             labLeft = QLabel(str(foundOccurences[i][11]+" - "+foundOccurences[i][10]+" ("+foundOccurences[i][9]+")"))
             labLeft.setStyleSheet("font: 14pt")
-            tableLayout.addWidget(labLeft, i, 0)
+            self.tableLayout.addWidget(labLeft, i, 0)
             labelPic = QLabel(self)
             aPic = QPixmap(foundOccurences[i][3])
             aPic = aPic.scaled(100,100)
             labelPic.setPixmap(aPic)
-            tableLayout.addWidget(labelPic, i, 1)
+            self.tableLayout.addWidget(labelPic, i, 1)
             labRight = QLabel(str("Fait "+str(foundOccurences[i][15])+" - US "+str(foundOccurences[i][16])+"\nTesson "+str(foundOccurences[i][0]))+", Décor "+str(foundOccurences[i][1]))
             labRight.setStyleSheet("font: 14pt")
-            tableLayout.addWidget(labRight, i, 2)
+            self.tableLayout.addWidget(labRight, i, 2)
 
-        layout.addLayout(tableLayout, 1, 0, 1, 3)
-        previewLab = QLabel(self)
-        preview = QPixmap("resources/media/Die_types/1010.png") #TODO manage unavailable ppicture
-        previewLab.setPixmap(preview)
-        layout.addWidget(previewLab, 0, 0)
-        
-        middleTopLayout = QGridLayout(self)
-        
-        with open("resources/data/sizes.conf", "r") as sizeFile: #adding the sizes to be displayed
-            sizeSherd = dict(line.strip().split(':', 1) for line in sizeFile)
-        
-        details = QLabel(self)
-        detailTxt = sizeSherd["1010"].split("$")[1]+" Rouelle 10\nDim.: "+sizeSherd["1010"].split("$")[0]
-        details.setText(detailTxt)
-        details.setStyleSheet("font: 18pt")
-        
-        alreadyFound = QLabel(self)
-        alreadyFound.setText("Déja identifié à:")
-        alreadyFound.setStyleSheet("font: 14pt")
-        
-        showTypes = QPushButton(self)
-        typesIcon = QPixmap("resources/media/magnifier.png")
-        showTypes.setIcon(QIcon(typesIcon))
-        
-        listTypes = QComboBox(self)
-        selectedList = ["Rouelle 10", "Palmette 2"] #TODO replace with full list of availables
-        listTypes.addItems(selectedList)
-        
-        middleTopLayout.addWidget(details, 2, 0)
-        middleTopLayout.addWidget(alreadyFound, 3, 0)
-        middleTopLayout.addWidget(showTypes, 0, 1)
-        middleTopLayout.addWidget(listTypes, 0, 0)
-        
-        layout.addLayout(middleTopLayout, 0, 1)
 
+    def force_finder(self): #the user clicks on the magnifier
+        self.popupForceType = Force_Type_Class(self)
+        
+        
+    def change_view(self, newCat, newNum, newType):
+        global sizeSherd
+        detailTxt = sizeSherd[newType].split("$")[1]+" "+newCat+" "+str(newNum)+"\nDim.: "+sizeSherd[newType].split("$")[0]
+        self.details.setText(detailTxt)
+        self.update_layout(newType)
+        preview = QPixmap("resources/media/Die_types/"+newType+".png") #TODO manage unavailable picture
+        self.previewLab.setPixmap(preview)
+    
 #TODO handle the "rouelle 10" -> "1010"; add it in the final output?
 #TODO: add an option to "reload" all files (it will epty allOccurences global df, and rerun mergeOccurences
+
+
+
+class Force_Type_Class(QWidget):
+    def __init__(self, parent):
+        super().__init__()
+        self.parent = parent
+        self.ui = ForceTypePopup(0, None)
+        self.ui.imageClicked.connect(self.clicked)
+        self.ui.show()
+
+    def clicked(self, clickedName, clickedCat, clickedNum, clickedId): #the arguments are the actual name and # of die type actual type
+        #print(clickedCat, clickedNum, clickedId[3:])
+        writeLogs("    In force die type popup, user clicked on QLabel "+clickedCat+" "+str(clickedNum)+"\n")
+        self.parent.viewedType.setText(clickedCat+ " " +str(clickedNum))
+        self.parent.change_view(clickedCat, clickedNum, clickedId[3:]) #the first 3 chars describe the txt/pic status of clicked item, irrelevant here
+        self.ui.close()
+
+
 
 def mergeOccurences(dieCode):
     global allOccurences
@@ -128,14 +200,14 @@ def mergeOccurences(dieCode):
                 lFiles.append(fileName) #TODO handle the lack of files
         unmerged = []
         for oneFile in lFiles:
-            frame = pd.read_csv(oneFile,engine="python",quoting=csv.QUOTE_MINIMAL,skip_blank_lines=True,sep=";",dtype=str, usecols=range(26), header=None)
+            frame = pd.read_csv(oneFile,engine="python",quoting=csv.QUOTE_MINIMAL,skip_blank_lines=True,sep=";",dtype=str, usecols=range(28), header=None)
             frame["filename"]=os.path.basename(oneFile)
             unmerged.append(frame)
             allOccurences = pd.concat(unmerged, ignore_index=True) #TODO confirm whether ignore index should be true or fales; depending on the header status
-    print(allOccurences)
-    filteredDf = allOccurences.loc[(allOccurences.iloc[:,4]=="Rouelle") & (allOccurences.iloc[:,5]=="10")] #TODO replace hardcoded values with dieCode parser
+    #print(allOccurences)
+    filteredDf = allOccurences.loc[(allOccurences.iloc[:,27]==dieCode)] 
     filteredDf.fillna('', inplace=True)
-    print(filteredDf)
+    #print(filteredDf)
     return(filteredDf.to_records(index=False).tolist())
 
 

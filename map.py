@@ -64,6 +64,10 @@ class MapView(QGraphicsView):
         marker.setZValue(1)
         marker.setPos(px, py)
         self.scene.addItem(marker)
+        
+    def clear_markers(self): #removes markers and reload the map
+        self._markers = []
+        self.load_tiles()  # load_tiles already calls scene.clear() then _draw_all_markers()
 
     def _latlon_to_scene(self, lat, lon):
         """Convert lat/lon to scene coordinates (scene uses absolute tile pixel coords)."""

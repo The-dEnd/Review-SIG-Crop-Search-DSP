@@ -1,0 +1,7 @@
+
+
+prévoir tableau d'équivalence
+
+
+voir pourquoi il y a des lignes vides dans les csv
+voir pourquoi il y a des fois le header et des fois non dans les csv
