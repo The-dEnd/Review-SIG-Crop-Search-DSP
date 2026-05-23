@@ -25,7 +25,7 @@ def load_preferences(): #will retrieve some custom setting from a conf file, tha
     return config
 
 config = load_preferences()
-print(config)
+
 
 alternativeLogFile = config["alternativeLogFile"] #if main log file has a right access issue, create a specific alternative log file
 finalFile = config["finalFile"] #suffix of the files to be merged
@@ -33,6 +33,7 @@ finalFile = config["finalFile"] #suffix of the files to be merged
 
 with open("resources/data/sizes.conf", "r") as sizeFile: #adding the sizes to be displayed
     sizeSherd = dict(line.strip().split(':', 1) for line in sizeFile)
+
 
 
 #TODO replace the output file with finalFile
@@ -163,7 +164,7 @@ class MainWindow(QMainWindow):
         
     def change_view(self, newCat, newNum, newType):
         global sizeSherd
-        detailTxt = sizeSherd[newType].split("$")[1]+" "+newCat+" "+str(newNum)+"\nDim.: "+sizeSherd[newType].split("$")[0]
+        detailTxt = sizeSherd.get(newType.split("/")[-1], "$").split("$")[1]+" "+newCat+" "+str(newNum)+"\nDim.: "+sizeSherd.get(newType.split("/")[-1], "$").split("$")[0]
         self.details.setText(detailTxt)
         self.update_layout(newType)
         preview = QPixmap("resources/media/Die_types/"+newType+".png") #TODO manage unavailable picture
@@ -205,7 +206,7 @@ def mergeOccurences(dieCode):
             unmerged.append(frame)
             allOccurences = pd.concat(unmerged, ignore_index=True) #TODO confirm whether ignore index should be true or fales; depending on the header status
     #print(allOccurences)
-    filteredDf = allOccurences.loc[(allOccurences.iloc[:,27]==dieCode)] 
+    filteredDf = allOccurences.loc[(allOccurences.iloc[:,27]==dieCode.split("/")[-1])] 
     filteredDf.fillna('', inplace=True)
     #print(filteredDf)
     return(filteredDf.to_records(index=False).tolist())
