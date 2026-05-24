@@ -357,9 +357,9 @@
     "en": "Already identified in:"
     "fr": "Déja identifié à:"
     
-"okMsg":
-"en": "OK"
-"fr": "Klar"
+"refresh":
+    "en": "Refresh source files"
+    "fr": "Mettre à jour fichiers source"
 
 "okMsg":
 "en": "OK"

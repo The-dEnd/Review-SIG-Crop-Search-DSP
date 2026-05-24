@@ -48,3 +48,135 @@
 2026-05-03 14:40:05.656180    In force die type popup, user clicked on QLabel Palmette 19
 2026-05-03 14:42:28.286155    In force die type popup, user clicked on QLabel Palmette 19
 2026-05-03 14:43:16.872038    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-23 14:11:51.774915    In force die type popup, user clicked on QLabel Rouelle 4
+2026-05-23 14:16:13.346442    In force die type popup, user clicked on QLabel Rouelle 1
+2026-05-23 14:17:31.575681    In force die type popup, user clicked on QLabel Rouelle 4
+2026-05-23 14:17:37.500054    In force die type popup, user clicked on QLabel Rouelle 10
+2026-05-23 14:18:23.123781    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-23 14:19:12.126046    In force die type popup, user clicked on QLabel Rouelle 4
+2026-05-23 14:19:50.677448    In force die type popup, user clicked on QLabel Rouelle 4
+2026-05-23 14:19:57.348732    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-23 14:21:24.718717    In force die type popup, user clicked on QLabel Rouelle 65
+2026-05-23 14:22:57.072024    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-23 14:26:06.569078    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-23 14:26:34.054672    In force die type popup, user clicked on QLabel Rouelle 4
+2026-05-23 14:26:37.538361    In force die type popup, user clicked on QLabel Rouelle 1
+2026-05-23 14:26:41.209981    In force die type popup, user clicked on QLabel Rouelle 11
+2026-05-24 13:35:31.801767    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-24 13:48:23.546836    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 13:48:42.214638    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 15:51:05.994519    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:09:18.821296    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:09:18.849989    Translation key licensenot found
+2026-05-24 16:09:18.850203    Translation key ☀️not found
+2026-05-24 16:09:18.850345    Translation key refreshnot found
+2026-05-24 16:12:19.450161    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:12:19.476603    Translation key licensenot found
+2026-05-24 16:12:19.476804    Translation key ☀️not found
+2026-05-24 16:12:19.476923    Translation key refreshnot found
+2026-05-24 16:12:33.506331    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:12:33.531356    Translation key licensenot found
+2026-05-24 16:12:33.531547    Translation key ☀️not found
+2026-05-24 16:12:33.531659    Translation key refreshnot found
+2026-05-24 16:12:55.705825    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:12:55.732189    Translation key licensenot found
+2026-05-24 16:12:55.732393    Translation key ☀️not found
+2026-05-24 16:12:55.732513    Translation key refreshnot found
+2026-05-24 16:12:56.928005    Button "Theme picker" clicked
+2026-05-24 16:12:58.100529    Theme has been set to  black_mono
+2026-05-24 16:12:59.552543    Theme has been set to  accessibility
+2026-05-24 16:14:39.033011    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:14:39.060207    Translation key licensenot found
+2026-05-24 16:14:39.060406    Translation key ☀️not found
+2026-05-24 16:14:39.060525    Translation key refreshnot found
+2026-05-24 16:14:41.602741    Button "Theme picker" clicked
+2026-05-24 16:14:42.785962    Theme has been set to  dark
+2026-05-24 16:14:44.732827    Theme has been set to  dark
+2026-05-24 16:15:58.865914    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:15:58.891220    Translation key licensenot found
+2026-05-24 16:15:58.891415    Translation key ☀️not found
+2026-05-24 16:15:58.891529    Translation key refreshnot found
+2026-05-24 16:16:00.048275    Button "Show license" clicked
+2026-05-24 16:17:47.889853    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:17:47.915362    Translation key licensenot found
+2026-05-24 16:17:47.915563    Translation key ☀️not found
+2026-05-24 16:17:47.915682    Translation key refreshnot found
+2026-05-24 16:27:50.692906    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:27:50.719628    Translation key licensenot found
+2026-05-24 16:27:50.719841    Translation key ☀️not found
+2026-05-24 16:27:50.719958    Translation key refreshnot found
+2026-05-24 16:27:53.690999    Button "Theme picker" clicked
+2026-05-24 16:28:01.502916    Button "Show license" clicked
+2026-05-24 16:30:29.472032    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:30:29.497653    Translation key licensenot found
+2026-05-24 16:30:29.497880    Translation key ☀️not found
+2026-05-24 16:30:29.498011    Translation key refreshnot found
+2026-05-24 16:33:46.804341    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:33:46.829009    Translation key licensenot found
+2026-05-24 16:33:46.829240    Translation key ☀️not found
+2026-05-24 16:33:46.829354    Translation key refreshnot found
+2026-05-24 16:33:52.602181    Button "Show license" clicked
+2026-05-24 16:57:40.243931    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:57:40.269421    Translation key licensenot found
+2026-05-24 16:57:40.269633    Translation key ☀️not found
+2026-05-24 16:57:40.269755    Translation key refreshnot found
+2026-05-24 16:57:42.123588    Button "Show license" clicked
+2026-05-24 16:57:52.554467    In force die type popup, user clicked on QLabel Rouelle 4
+2026-05-24 16:59:15.516373    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 16:59:15.541624    Translation key licensenot found
+2026-05-24 16:59:15.541858    Translation key ☀️not found
+2026-05-24 16:59:15.541990    Translation key refreshnot found
+2026-05-24 16:59:18.640439    In force die type popup, user clicked on QLabel Rouelle 4
+2026-05-24 17:01:55.424994    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:01:55.450746    Translation key licensenot found
+2026-05-24 17:01:55.450951    Translation key ☀️not found
+2026-05-24 17:01:55.451069    Translation key refreshnot found
+2026-05-24 17:04:39.148765    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:04:39.174916    Translation key licensenot found
+2026-05-24 17:04:39.175064    Translation key ☀️not found
+2026-05-24 17:04:39.175184    Translation key refreshnot found
+2026-05-24 17:04:41.305711    Button "Show license" clicked
+2026-05-24 17:05:27.420380    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:05:27.446616    Translation key licensenot found
+2026-05-24 17:05:27.446795    Translation key ☀️not found
+2026-05-24 17:05:27.446921    Translation key refreshnot found
+2026-05-24 17:05:30.171112    Button "Show license" clicked
+2026-05-24 17:05:32.030272    Button "Theme picker" clicked
+2026-05-24 17:05:33.039184    Theme has been set to  accessibility
+2026-05-24 17:05:35.771739    Button "Theme picker" clicked
+2026-05-24 17:05:36.893769    Theme has been set to  default
+2026-05-24 17:05:44.951888    Button "Show license" clicked
+2026-05-24 17:07:05.065543    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:07:05.090680    Translation key licensenot found
+2026-05-24 17:07:05.090835    Translation key ☀️not found
+2026-05-24 17:07:05.090935    Translation key refreshnot found
+2026-05-24 17:11:27.260934    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:11:27.285428    Translation key refreshnot found
+2026-05-24 17:14:59.066636    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:14:59.091998    Translation key refreshnot found
+2026-05-24 17:15:20.745624    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:18:46.413594    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:18:57.322970    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-24 17:19:00.930492    Button "Show license" clicked
+2026-05-24 17:22:34.322592    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:22:41.499420    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-24 17:38:26.416528    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:53:55.202682    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:54:02.587130    In force die type popup, user clicked on QLabel Rouelle 19
+2026-05-24 17:54:11.587198    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-24 17:55:50.034061    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 17:55:55.216155    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-24 17:58:15.871724    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 18:00:14.628384    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 18:00:20.682737    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-24 18:01:06.360536    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 18:01:10.917738    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-24 18:01:34.223585    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-24 18:02:34.213724    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 18:03:00.952819    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-24 18:10:15.185533    Font file OpenDyslexic-Bold.otf loaded.
+2026-05-24 18:10:23.849339    In force die type popup, user clicked on QLabel Palmette 19
+2026-05-24 18:10:58.672716    Button "Theme picker" clicked
+2026-05-24 18:11:00.735334    Theme has been set to  light
+2026-05-24 18:11:22.919378    Button "Theme picker" clicked
+2026-05-24 18:11:25.343160    Theme has been set to  dark

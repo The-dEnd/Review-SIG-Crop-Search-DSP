@@ -9,6 +9,8 @@ from force_sherd import ForceTypePopup
 import ast
 from datetime import datetime
 from translator import tr
+from license_popup import Ui_licenseDialog
+from theme_popup import Ui_themeDialog
 
 allOccurences = pd.DataFrame()
 
@@ -65,6 +67,8 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         
+        self.code = "9999" #UID of current die code
+        
         central = QWidget()
         self.setCentralWidget(central)
         
@@ -77,8 +81,8 @@ class MainWindow(QMainWindow):
         self.layout.addWidget(self.view, 0, 2)
         
         self.OSMcopyright = QLabel(self)
-        self.OSMcopyright.setText("Map from OpenStreetMap: https://www.openstreetmap.org/copyright")
-        self.OSMcopyright.setStyleSheet("font: 7pt")
+        self.OSMcopyright.setText("Map © from OpenStreetMap contributors: https://www.openstreetmap.org/copyright")
+        self.OSMcopyright.setStyleSheet("font: 8.5pt")
         self.OSMcopyright.setAlignment(Qt.AlignRight | Qt.AlignTop)
         self.layout.addWidget(self.OSMcopyright, 1, 2)
 
@@ -99,6 +103,27 @@ class MainWindow(QMainWindow):
         self.layout.addWidget(self.previewLab, 0, 0)
         
         middleTopLayout = QGridLayout()
+        
+        buttonBar = QHBoxLayout()
+
+        licenseButton = QPushButton("license")
+        licenseButton.setText(tr("displayLicense"))
+        licenseButton.clicked.connect(self.popup_license)
+
+        themeButton = QPushButton("theme") 
+        themeButton.setText("☀️")
+        themeButton.clicked.connect(self.popup_theme)
+
+        refreshButton = QPushButton("refresh")
+        refreshButton.setText(tr("refresh"))
+        refreshButton.clicked.connect(self.refresh)
+
+        buttonBar.addWidget(licenseButton)
+        buttonBar.addWidget(themeButton)
+        buttonBar.addWidget(refreshButton)
+        buttonBar.addStretch()  # pushes buttons to the left
+
+        self.layout.addLayout(buttonBar, 2, 0)  # row 2, leftmost column
         
         self.details = QLabel(self)
         detailTxt = ""
@@ -123,8 +148,10 @@ class MainWindow(QMainWindow):
         middleTopLayout.addWidget(self.viewedType, 0, 0)
         
         self.layout.addLayout(middleTopLayout, 0, 1)
+        self.licensePopup = None #additional argument for child window (popups) that displays the license
+        self.themePopup = None #additional argument for child window (popups) that handles the display theme
 
-        self.update_layout("9999")
+        self.update_layout(self.code)
 
 
     def update_layout(self, dieCode):
@@ -149,6 +176,7 @@ class MainWindow(QMainWindow):
             labLeft.setStyleSheet("font: 14pt")
             self.tableLayout.addWidget(labLeft, i, 0)
             labelPic = QLabel(self)
+            #print(foundOccurences[i][3])
             aPic = QPixmap(foundOccurences[i][3])
             aPic = aPic.scaled(100,100)
             labelPic.setPixmap(aPic)
@@ -163,15 +191,33 @@ class MainWindow(QMainWindow):
         
         
     def change_view(self, newCat, newNum, newType):
+        self.code = newType.split("/")[-1]
         global sizeSherd
         detailTxt = sizeSherd.get(newType.split("/")[-1], "$").split("$")[1]+" "+newCat+" "+str(newNum)+"\nDim.: "+sizeSherd.get(newType.split("/")[-1], "$").split("$")[0]
         self.details.setText(detailTxt)
         self.update_layout(newType)
         preview = QPixmap("resources/media/Die_types/"+newType+".png") #TODO manage unavailable picture
         self.previewLab.setPixmap(preview)
+
+    def popup_license(self):#open the popup with licenses
+        writeLogs("    Button \"Show license\" clicked\n")
+        self.licensePopup = License_Popup()
+        with open("resources/data/licenses.conf", "r", encoding='utf-8') as license_file:
+            lic = license_file.read()
+        self.licensePopup.ui.label.setText(lic)
+        self.licensePopup.show()
+        
+    def popup_theme(self):#open the popup with theme picker
+        writeLogs("    Button \"Theme picker\" clicked\n")
+        self.themePopup = Theme_Popup()
     
-#TODO handle the "rouelle 10" -> "1010"; add it in the final output?
-#TODO: add an option to "reload" all files (it will epty allOccurences global df, and rerun mergeOccurences
+    def refresh(self): #reloads all output files again, in case the user added a new one
+        global allOccurences
+        allOccurences = allOccurences.drop(allOccurences.index)
+        print(allOccurences)
+        mergeOccurences(self.code)
+        self.update_layout(self.code)
+
 
 
 
@@ -190,6 +236,26 @@ class Force_Type_Class(QWidget):
         self.parent.change_view(clickedCat, clickedNum, clickedId[3:]) #the first 3 chars describe the txt/pic status of clicked item, irrelevant here
         self.ui.close()
 
+class Theme_Popup():
+    def __init__(self):
+        super().__init__()
+        self.ui = Ui_themeDialog()
+        self.ui.themeClicked.connect(self.clicked)
+        self.ui.exec_()
+
+    def clicked(self, theme): #the arguments are the actual name and # of die type actual type
+        writeLogs("    Theme has been set to  "+str(theme)+"\n")
+        with open("resources/data/theme.conf", "w") as themeFile:
+            themeFile.write(theme) #change default theme
+        app = QApplication.instance()
+        app.setStyleSheet(loadStylesheet(theme))
+
+class License_Popup(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.ui = Ui_licenseDialog()
+        self.ui.setupUi(self,)
+        self.show()
 
 
 def mergeOccurences(dieCode):
@@ -211,9 +277,27 @@ def mergeOccurences(dieCode):
     #print(filteredDf)
     return(filteredDf.to_records(index=False).tolist())
 
+def loadStylesheet(theme): #loads a QSS file, for a theme, e.g. dark/light
+    with open("resources/styles/"+theme+".qss", "r") as file:
+        return file.read()
+
+def loadFonts(): #loads all non-standard fonts in the correct directory, before applying style sheets to PyQt
+    for font_file in os.listdir("resources/styles/fonts"):
+        if font_file.lower().endswith((".ttf", ".otf")):
+            font_id = QFontDatabase.addApplicationFont("resources/styles/fonts/"+font_file)
+            if font_id == -1:
+                with open("logs.txt", "a") as logFile:
+                        logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"    Font file "+font_file+" did not load correctly.\n")
+            else:
+                with open("logs.txt", "a") as logFile:
+                        logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"    Font file "+font_file+" loaded.\n")
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+
+    loadFonts()
+    with open("resources/data/theme.conf", "r") as themeFile:
+        app.setStyleSheet(loadStylesheet(themeFile.readline())) #set the initial theme to the saved theme
 
     window = MainWindow()
     window.show()
