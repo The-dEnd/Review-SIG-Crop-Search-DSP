@@ -4,6 +4,8 @@ from PyQt5.QtCore import Qt, pyqtSignal
 from ClickableQLabel import ClickQLabel
 from translator import tr
 import os, sys, pathlib, ast
+import json, re
+from unidecode import unidecode
 
 dict_types = tr("lMotifs")
 reverse_dict_types = {v: k for k, v in dict_types.items()} #reverse dictionnary, used to find back where the user clicked
@@ -23,7 +25,16 @@ def load_preferences(): #will retrieve some custom setting from a conf file, tha
 config = load_preferences()
 displaySize = config["displaySize"] #bolean to state if you want the application to display the size of all known dies (and the site on which the die was found) in the selector or not
 
+try:
+    with open("resources/data/tags.conf") as tagsFile: #tagging feature
+        tagsPerPicture = json.load(tagsFile)
+except:
+    tagsPerPicture = {}
 
+picturesPerTag = {}
+for key,val in tagsPerPicture.items():
+    for x in val:
+        picturesPerTag.setdefault(x, []).append(key)
 
 with open("resources/data/sizes.conf", "r") as sizeFile: #adding the sizes to be displayed
     sizeSherd = dict(line.strip().split(':', 1) for line in sizeFile)
@@ -56,14 +67,17 @@ class ForceTypePopup(QDialog):
         nRows=int(len(lPath)/3)
         populator = ClickQLabel()
         self.gridLayout = QtWidgets.QGridLayout()
+        self.displayedItems = []
         self.gridLayout.setObjectName("gridLayout")
         self.gridLayout.addWidget(populator,nRows, 7) #force the gridLayout to its maximum extend, nRows rows and 8 columns: three displayed columns with text and picture and two vertical separators (3x2+2=8)
-        self.setMinimumSize(1150, 760) #minimum size of the popup to display the window correctly; it is assumed today's computers are >= 2014*768
+        self.setMinimumSize(1150, 760) #minimum size of the popup to display the window correctly; it is assumed today's computers are >= 1200*768
         
 
         
         i=0 #counter of %3, for repartition of columns
-        
+        self.searchBar = QtWidgets.QLineEdit()
+        self.searchBar.setPlaceholderText("Type keywords separated by space")
+        self.searchBar.textChanged.connect(self.searchedText)
         scrollArea = QtWidgets.QScrollArea(self)
         scrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QtWidgets.QWidget()
@@ -72,7 +86,7 @@ class ForceTypePopup(QDialog):
         
         for oneItem in lPath: # Populate the table with QLabel widgets
             numSubCat = int(oneItem.replace(".png","").replace(".jpg","").replace(".jpeg","")[-3:])
-            fullNum = oneItem.replace(".png","").replace(".jpg","").replace(".jpeg","").split("\\")[-1]
+            fullNum = pathlib.Path(oneItem).stem #filename only
             strCategory = dict_types.get(int(oneItem.replace(".png","").replace(".jpg","").replace(".jpeg","")[-4]))
             oneTextMsg = ClickQLabel(self.scrollAreaWidgetContents)
             oneTextMsg.setText(addSize(strCategory+" "+str(numSubCat),fullNum))
@@ -85,7 +99,13 @@ class ForceTypePopup(QDialog):
             onePicMsg.setScaledContents(True)
             onePicMsg.setObjectName("pic"+str(fullNum))
             onePicMsg.clicked.connect(self.handle_click)
-            
+            self.displayedItems.append(
+                {
+                    "text": oneTextMsg,
+                    "pic": onePicMsg,
+                    "id": fullNum
+                }
+            )
             
             match i%3:
                 case 0:
@@ -101,9 +121,49 @@ class ForceTypePopup(QDialog):
             self.gridLayout.addWidget(QtWidgets.QFrame(frameShape=QtWidgets.QFrame.VLine), int(i/3), 5) #vertical line
             i+=1
         main_layout = QVBoxLayout()
+        main_layout.addWidget(self.searchBar)
         main_layout.addWidget(scrollArea)
         self.setLayout(main_layout)
+
+
+    def searchedText(self, text):
+        global picturesPerTag
+        finallPics = []
+        searchedText = unidecode(text) #replace non-ASCII chars with their ASCII equivalent, e.g. éàèç
+        finalWordComplete = False #is the user still typing the final word?
+        if len(searchedText)>0:
+            if searchedText[-1] in [" ", ",", "."]:
+                finalWordComplete = True
+            keywords = re.split(r'[;,\s]+', searchedText)
+            if len(keywords)>0:
+                unfinishedKeyword = ""
+                lPicsUnfinished = []
+                if not(finalWordComplete):
+                    unfinishedKeyword = keywords.pop()
+                lPics = [val for key,val in picturesPerTag.items() if key in keywords] # list of lists
+                if unfinishedKeyword != "":
+                    lPicsUnfinished = list(set([x for xs in [val for key,val in picturesPerTag.items() if key.startswith(unfinishedKeyword)] for x in xs])) #flatten all posibilities
+                    lPics.append(lPicsUnfinished)
+                nonEmptyLPics = [set(lst) for lst in lPics if lst] #remove the tags with no hit
+                if nonEmptyLPics:
+                    finallPics = set.intersection(*(set(lst) for lst in nonEmptyLPics))
+        for item in self.displayedItems:
+
+            if text == "":
+                visible = True
+
+            else:
+                visible = item["id"] in finallPics
+
+            print("DISPLAY IDS:", [x["id"] for x in self.displayedItems[:5]])
+            print("SEARCH IDS:", finallPics)
+
+            item["text"].setVisible(visible)
+            item["pic"].setVisible(visible)
         
+        
+
+
     def handle_click(self): #manages the clicked event
         clicked_label = self.sender()  # Get the label that was clicked
         clicked = clicked_label.objectName()[-4:]

@@ -187,3 +187,10 @@
 2026-06-12 22:08:54.435475    Theme has been set to  light
 2026-06-23 17:09:23.630413    Font file OpenDyslexic-Bold.otf loaded.
 2026-06-23 17:15:57.464449    In force die type popup, user clicked on QLabel Rouelle 5
+2026-06-23 17:37:41.786963    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-23 17:38:34.333167    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-23 17:38:43.834539    In force die type popup, user clicked on QLabel Rouelle 11
+2026-06-23 17:39:55.019525    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-23 17:45:15.980367    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-23 17:45:25.887375    In force die type popup, user clicked on QLabel Palmette 30
+2026-06-23 17:45:33.466314    In force die type popup, user clicked on QLabel S-serpentin 2
