@@ -214,7 +214,7 @@ class MainWindow(QMainWindow):
     def refresh(self): #reloads all output files again, in case the user added a new one
         global allOccurences
         allOccurences = allOccurences.drop(allOccurences.index)
-        print(allOccurences)
+        #print(allOccurences)
         mergeOccurences(self.code)
         self.update_layout(self.code)
 

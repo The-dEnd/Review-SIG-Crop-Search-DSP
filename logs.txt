@@ -180,3 +180,10 @@
 2026-05-24 18:11:00.735334    Theme has been set to  light
 2026-05-24 18:11:22.919378    Button "Theme picker" clicked
 2026-05-24 18:11:25.343160    Theme has been set to  dark
+2026-06-12 22:08:46.206152    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-12 22:08:50.377319    Button "Theme picker" clicked
+2026-06-12 22:08:52.305084    Theme has been set to  default
+2026-06-12 22:08:53.744404    Theme has been set to  default
+2026-06-12 22:08:54.435475    Theme has been set to  light
+2026-06-23 17:09:23.630413    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-23 17:15:57.464449    In force die type popup, user clicked on QLabel Rouelle 5
