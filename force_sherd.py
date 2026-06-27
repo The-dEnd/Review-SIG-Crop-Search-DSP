@@ -64,17 +64,18 @@ class ForceTypePopup(QDialog):
         self.setWindowFlags(self.windowFlags() & ~QtCore.Qt.WindowContextHelpButtonHint)
         self.setWindowTitle("Pick a symbol")
         lPath = self.getItems(cat)
-        nRows=int(len(lPath)/3)
-        populator = ClickQLabel()
+        self.allPaths = lPath
+        self.pathId = {}
+        for aPath in self.allPaths:
+            self.pathId[pathlib.Path(aPath).stem] = aPath #store the dicitonnary of picures path per ID
+
+        self.populator = ClickQLabel()
         self.gridLayout = QtWidgets.QGridLayout()
-        self.displayedItems = []
         self.gridLayout.setObjectName("gridLayout")
-        self.gridLayout.addWidget(populator,nRows, 7) #force the gridLayout to its maximum extend, nRows rows and 8 columns: three displayed columns with text and picture and two vertical separators (3x2+2=8)
+
         self.setMinimumSize(1150, 760) #minimum size of the popup to display the window correctly; it is assumed today's computers are >= 1200*768
         
 
-        
-        i=0 #counter of %3, for repartition of columns
         self.searchBar = QtWidgets.QLineEdit()
         self.searchBar.setPlaceholderText("Type keywords separated by space")
         self.searchBar.textChanged.connect(self.searchedText)
@@ -84,6 +85,24 @@ class ForceTypePopup(QDialog):
         self.scrollAreaWidgetContents.setLayout(self.gridLayout)
         scrollArea.setWidget(self.scrollAreaWidgetContents)
         
+        self.populateTable(self.allPaths)
+        main_layout = QVBoxLayout()
+        main_layout.addWidget(self.searchBar)
+        main_layout.addWidget(scrollArea)
+        self.setLayout(main_layout)
+
+
+    def populateTable(self, lPath):
+        while self.gridLayout.count(): #start by removing current grid items before adding new ones
+            child = self.gridLayout.takeAt(0)
+
+            if child.widget():
+                child.widget().setParent(None)
+
+        i=0 #counter of %3, for repartition of columns
+        nRows=int(len(lPath)/3)
+        self.gridLayout.addWidget(self.populator,nRows, 7) #force the gridLayout to its maximum extend, nRows rows and 8 columns: three displayed columns with text and picture and two vertical separators (3x2+2=8)
+        lPath.sort()
         for oneItem in lPath: # Populate the table with QLabel widgets
             numSubCat = int(oneItem.replace(".png","").replace(".jpg","").replace(".jpeg","")[-3:])
             fullNum = pathlib.Path(oneItem).stem #filename only
@@ -99,14 +118,7 @@ class ForceTypePopup(QDialog):
             onePicMsg.setScaledContents(True)
             onePicMsg.setObjectName("pic"+str(fullNum))
             onePicMsg.clicked.connect(self.handle_click)
-            self.displayedItems.append(
-                {
-                    "text": oneTextMsg,
-                    "pic": onePicMsg,
-                    "id": fullNum
-                }
-            )
-            
+
             match i%3:
                 case 0:
                     self.gridLayout.addWidget(oneTextMsg,int(i/3),0)
@@ -120,11 +132,6 @@ class ForceTypePopup(QDialog):
             self.gridLayout.addWidget(QtWidgets.QFrame(frameShape=QtWidgets.QFrame.VLine), int(i/3), 2) #vertical line
             self.gridLayout.addWidget(QtWidgets.QFrame(frameShape=QtWidgets.QFrame.VLine), int(i/3), 5) #vertical line
             i+=1
-        main_layout = QVBoxLayout()
-        main_layout.addWidget(self.searchBar)
-        main_layout.addWidget(scrollArea)
-        self.setLayout(main_layout)
-
 
     def searchedText(self, text):
         global picturesPerTag
@@ -147,19 +154,19 @@ class ForceTypePopup(QDialog):
                 nonEmptyLPics = [set(lst) for lst in lPics if lst] #remove the tags with no hit
                 if nonEmptyLPics:
                     finallPics = set.intersection(*(set(lst) for lst in nonEmptyLPics))
-        for item in self.displayedItems:
+        if text=="":
+            self.populateTable(self.allPaths)
+        else:
+            filteredPath = []
+            for aPath in finallPics:
+                    try: #safety in case (but exception should never be catched)
+                        filteredPath+=[self.pathId[aPath]]
+                    except:
+                        print("ERROR: ID "+str(aPath)+" not found in pictures resources "+str(self.pathId))
+                        pass
+            self.populateTable(filteredPath)
 
-            if text == "":
-                visible = True
 
-            else:
-                visible = item["id"] in finallPics
-
-            print("DISPLAY IDS:", [x["id"] for x in self.displayedItems[:5]])
-            print("SEARCH IDS:", finallPics)
-
-            item["text"].setVisible(visible)
-            item["pic"].setVisible(visible)
         
         
 

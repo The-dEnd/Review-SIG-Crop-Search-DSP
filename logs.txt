@@ -194,3 +194,53 @@
 2026-06-23 17:45:15.980367    Font file OpenDyslexic-Bold.otf loaded.
 2026-06-23 17:45:25.887375    In force die type popup, user clicked on QLabel Palmette 30
 2026-06-23 17:45:33.466314    In force die type popup, user clicked on QLabel S-serpentin 2
+2026-06-23 17:49:18.349213    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 18:29:42.407516    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 18:30:07.930801    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 18:31:22.515131    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 18:33:54.594451    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 18:34:21.272887    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 18:34:44.775358    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 18:35:00.476492    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 18:35:34.034257    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 18:40:59.070526    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 18:41:42.351478    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 19:41:14.169179    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 19:41:52.766127    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 19:41:59.339473    In force die type popup, user clicked on QLabel Palmette 30
+2026-06-27 19:42:06.129093    In force die type popup, user clicked on QLabel Palmette 6
+2026-06-27 19:47:07.906018    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 19:49:56.933531    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 19:53:24.431472    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 19:56:32.864354    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 19:57:25.588057    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 19:57:55.640270    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 20:00:23.207485    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 20:00:53.098352    In force die type popup, user clicked on QLabel Rouelle 34
+2026-06-27 20:01:03.466974    In force die type popup, user clicked on QLabel Palmette 15
+2026-06-27 20:01:14.798190    In force die type popup, user clicked on QLabel Rouelle 4
+2026-06-27 20:01:19.240326    In force die type popup, user clicked on QLabel Rouelle 8
+2026-06-27 20:01:24.086813    In force die type popup, user clicked on QLabel Rouelle 1
+2026-06-27 20:01:27.945499    In force die type popup, user clicked on QLabel Rouelle 19
+2026-06-27 20:01:41.587279    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 20:01:45.913057    In force die type popup, user clicked on QLabel Rouelle 23
+2026-06-27 20:01:59.802110    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 20:02:05.733438    In force die type popup, user clicked on QLabel Palmette 19
+2026-06-27 20:02:32.227660    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 20:02:55.855447    In force die type popup, user clicked on QLabel Palmette 19
+2026-06-27 20:04:08.283691    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 20:04:23.605324    In force die type popup, user clicked on QLabel Palmette 19
+2026-06-27 21:26:03.000029    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 21:26:13.257969    In force die type popup, user clicked on QLabel Palmette 19
+2026-06-27 21:26:17.178329    In force die type popup, user clicked on QLabel Rouelle 1
+2026-06-27 21:26:21.647444    In force die type popup, user clicked on QLabel Rouelle 4
+2026-06-27 21:26:23.208636    In force die type popup, user clicked on QLabel Rouelle 6
+2026-06-27 21:29:30.421579    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 21:29:38.276151    In force die type popup, user clicked on QLabel Palmette 19
+2026-06-27 21:29:47.464755    In force die type popup, user clicked on QLabel Rouelle 1
+2026-06-27 21:45:02.742360    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 21:45:20.349581    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 21:45:58.728192    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 21:46:09.156227    In force die type popup, user clicked on QLabel Palmette 19
+2026-06-27 21:46:48.100403    Font file OpenDyslexic-Bold.otf loaded.
+2026-06-27 21:46:55.017483    In force die type popup, user clicked on QLabel Palmette 19

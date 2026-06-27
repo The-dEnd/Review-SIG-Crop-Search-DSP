@@ -73,18 +73,23 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central)
         
         self.layout = QGridLayout(central)
+
         self.view = MapView("resources/tiles")
         self.view.recenter_map()
 
         self.tableLayout = QGridLayout()
 
-        self.layout.addWidget(self.view, 0, 2)
-        
+
+
+        mapLayout = QVBoxLayout()
+        mapLayout.addWidget(self.view)
+
         self.OSMcopyright = QLabel(self)
         self.OSMcopyright.setText("Map © from OpenStreetMap contributors: https://www.openstreetmap.org/copyright")
         self.OSMcopyright.setStyleSheet("font: 8.5pt")
         self.OSMcopyright.setAlignment(Qt.AlignRight | Qt.AlignTop)
-        self.layout.addWidget(self.OSMcopyright, 1, 2)
+        mapLayout.addWidget(self.OSMcopyright)
+        self.layout.addLayout(mapLayout, 0, 2)
 
         self.layout.setColumnStretch(0, 3)
         self.layout.setColumnStretch(1, 1)
