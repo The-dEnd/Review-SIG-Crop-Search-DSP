@@ -244,3 +244,169 @@
 2026-06-27 21:46:09.156227    In force die type popup, user clicked on QLabel Palmette 19
 2026-06-27 21:46:48.100403    Font file OpenDyslexic-Bold.otf loaded.
 2026-06-27 21:46:55.017483    In force die type popup, user clicked on QLabel Palmette 19
+2026-07-18 19:27:53.620842    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:28:05.952673    In force die type popup, user clicked on QLabel Rouelle 4
+2026-07-18 19:29:30.632789    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:31:01.630604    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:31:23.995230    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:31:47.148631    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:34:11.982492    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:34:23.254676    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:35:25.577165    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:35:35.550604    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:35:41.357251    In force die type popup, user clicked on QLabel Rouelle 4
+2026-07-18 19:35:53.632707    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:36:26.422677    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:36:34.043636    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:36:39.724633    In force die type popup, user clicked on QLabel Rouelle 2
+2026-07-18 19:37:32.537158    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:37:53.726366    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-18 19:50:01.834439    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:40:35.748741    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:42:53.732702    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:43:33.558003    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:45:51.773651    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:49:05.049184    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:50:08.269564    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:50:19.931492    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:50:33.560813    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:50:45.102896    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:50:58.056995    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:51:10.523903    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:51:21.028045    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:51:40.652721    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:51:50.584519    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:52:20.437321    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:53:45.190873    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:53:47.202739    Translation key Add Conditionnot found
+2026-07-19 10:53:47.203746    Translation key OKnot found
+2026-07-19 10:55:46.265334    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 10:55:47.597762    Translation key addCondnot found
+2026-07-19 10:56:16.259775    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:32:43.180142    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:33:45.355636    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:35:02.558998    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:35:16.464599    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:37:03.221942    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:40:27.103206    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:44:04.194694    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:44:16.516898    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:45:04.439787    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:50:27.210390    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:51:27.203729    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:56:28.824532    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:56:39.072106    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:56:49.107490    In advanced filter, user set the filtering to ((df['motif'] == 'plop')) & ((df['departement'] != 'toto')) 
+2026-07-19 11:56:49.108370    Translation key advFilternot found
+2026-07-19 11:59:21.185516    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 11:59:32.683058    In advanced filter, user set the filtering to (((df['motif'] == 'fwef')) & ((df['departement'] == 'wffq'))) | ((df['tag'] == 'fqfq')) 
+2026-07-19 11:59:32.683765    Translation key advFilternot found
+2026-07-19 12:10:49.366594    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 12:11:04.319160    In advanced filter, user set the filtering to (((df['motif'] == 'plop')) & ((df['departement'] != 'toto'))) | ((df['departement'] == 'aaa')) 
+2026-07-19 12:11:04.319343    In advanced filter, user set the human-visible filtering to motif égal à plop and departement n'est pas égal à toto or departement égal à aaa 
+2026-07-19 12:11:04.319456    Translation key advFilternot found
+2026-07-19 12:13:32.222928    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 12:13:44.792506    In advanced filter, user set the filtering to (((df['motif'] == 'qwer')) & ((df['departement'] != 'dfewd'))) & ((df['departement'] == 'wdw')) 
+2026-07-19 12:13:44.793500    In advanced filter, user set the human-visible filtering to motif égal à qwer and departement n'est pas égal à dfewd and departement égal à wdw 
+2026-07-19 12:13:44.794212    Translation key advFilternot found
+2026-07-19 12:14:16.310825    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 12:14:22.807113    In advanced filter, user set the filtering to ((df['motif'] == 'vew')) & ((df['motif'] == 'wfwfw')) 
+2026-07-19 12:14:22.807298    In advanced filter, user set the human-visible filtering to motif égal à vew and motif égal à wfwfw 
+2026-07-19 12:14:22.807440    Translation key advFilternot found
+2026-07-19 12:15:12.530864    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 12:15:18.045497    In advanced filter, user set the filtering to ((df['motif'] == 'nretntr')) & ((df['departement'] == 'egarg')) 
+2026-07-19 12:15:18.046171    In advanced filter, user set the human-visible filtering to motif égal à nretntr et departement égal à egarg 
+2026-07-19 12:15:18.046584    Translation key advFilternot found
+2026-07-19 12:15:37.491187    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 12:15:44.715727    In advanced filter, user set the filtering to (((df['motif'] == 'eggr')) & ((df['motif'] != 'gege'))) & ((df['departement'] == 'qwd')) 
+2026-07-19 12:15:44.718446    In advanced filter, user set the human-visible filtering to motif égal à eggr et 
+motif n'est pas égal à gege et 
+departement égal à qwd 
+2026-07-19 12:15:44.718763    Translation key advFilternot found
+2026-07-19 12:16:04.193096    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 12:16:07.403032    In force die type popup, user clicked on QLabel Rouelle 4
+2026-07-19 12:16:30.419520    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 12:16:37.572746    In advanced filter, user set the filtering to ((df['departement'] == 'htreh')) & ((df['motif'] == 'gege')) 
+2026-07-19 12:16:37.575046    In advanced filter, user set the human-visible filtering to departement égal à htreh et 
+motif égal à gege 
+2026-07-19 12:16:37.575661    Translation key advFilternot found
+2026-07-19 13:19:29.792787    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 13:19:35.042379    In advanced filter, user set the filtering to ((df['motif'] == 'kjhk')) & ((df['motif'] == '')) 
+2026-07-19 13:19:35.042944    In advanced filter, user set the human-visible filtering to motif égal à kjhk et 
+motif égal à  
+2026-07-19 13:20:17.304929    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 13:20:21.457294    In advanced filter, user set the filtering to (df['motif'] == 'rtnbn') 
+2026-07-19 13:20:21.457871    In advanced filter, user set the human-visible filtering to motif égal à rtnbn 
+2026-07-19 13:20:21.458347    Translation key advFilternot found
+2026-07-19 13:20:26.667691    In force die type popup, user clicked on QLabel Rouelle 4
+2026-07-19 13:21:02.853631    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 13:21:09.507743    In advanced filter, user set the filtering to (df['motif'] == 'bte') 
+2026-07-19 13:21:09.508465    In advanced filter, user set the human-visible filtering to motif égal à bte 
+2026-07-19 13:21:09.508949    Translation key advFilternot found
+2026-07-19 13:21:12.198052    In force die type popup, user clicked on QLabel Rouelle 1
+2026-07-19 13:21:16.246332    In advanced filter, user set the filtering to (df['motif'] == 'tzjutz') 
+2026-07-19 13:21:16.246887    In advanced filter, user set the human-visible filtering to motif égal à tzjutz 
+2026-07-19 13:21:16.247449    Translation key advFilternot found
+2026-07-19 13:38:36.028238    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 13:38:44.489904    In advanced filter, user set the filtering to (df['motif'] == 'Rouelle 5') 
+2026-07-19 13:38:44.490143    In advanced filter, user set the human-visible filtering to motif égal à Rouelle 5 
+2026-07-19 13:38:44.490327    Translation key advFilternot found
+2026-07-19 13:38:59.243785    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 13:39:06.626934    In advanced filter, user set the filtering to (df['motif'] == 'Rouelle 5') 
+2026-07-19 13:39:06.627502    In advanced filter, user set the human-visible filtering to motif égal à Rouelle 5 
+2026-07-19 13:39:06.627901    Translation key advFilternot found
+2026-07-19 13:40:01.732707    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 13:40:08.472760    In advanced filter, user set the filtering to (df['motif'] == 'Rouelle 5') 
+2026-07-19 13:40:08.473527    In advanced filter, user set the human-visible filtering to motif égal à Rouelle 5 
+2026-07-19 13:40:08.474055    Translation key advFilternot found
+2026-07-19 13:43:30.838717    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 13:43:37.669049    In advanced filter, user set the filtering to (allOccurences['motif'] == 'Rouelle 5') 
+2026-07-19 13:43:37.669631    In advanced filter, user set the human-visible filtering to motif égal à Rouelle 5 
+2026-07-19 13:43:37.670046    Translation key advFilternot found
+2026-07-19 13:46:00.110910    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 13:46:08.246353    In advanced filter, user set the filtering to [(allOccurences['motif'] == 'Rouelle 5')] 
+2026-07-19 13:46:08.247032    In advanced filter, user set the human-visible filtering to motif égal à Rouelle 5 
+2026-07-19 13:46:08.247770    Translation key advFilternot found
+2026-07-19 13:55:51.609118    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 13:56:00.642857    In advanced filter, user set the filtering to ([(allOccurences['motif'] == 'aaaa')]) & ([(allOccurences['departement'] != 'bbbb')]) 
+2026-07-19 13:56:00.642997    In advanced filter, user set the human-visible filtering to motif égal à aaaa et 
+departement n'est pas égal à bbbb 
+2026-07-19 13:56:00.643072    Translation key advFilternot found
+2026-07-19 13:58:04.468668    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 13:58:12.190279    In advanced filter, user set the filtering to ((allOccurences['motif'] == 'aaaaa')) & ((allOccurences['departement'] != 'bbbbb')) 
+2026-07-19 13:58:12.190967    In advanced filter, user set the human-visible filtering to motif égal à aaaaa et 
+departement n'est pas égal à bbbbb 
+2026-07-19 13:58:12.191583    Translation key advFilternot found
+2026-07-19 14:04:14.436750    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 14:04:50.268150    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 14:04:58.746291    In advanced filter, user set the filtering to ((allOccurences[0] == 'aaaa')) & ((allOccurences[11] == 'nnnnn')) 
+2026-07-19 14:04:58.746992    In advanced filter, user set the human-visible filtering to motif égal à aaaa et 
+departement égal à nnnnn 
+2026-07-19 14:04:58.747489    Translation key advFilternot found
+2026-07-19 14:05:10.942925    In advanced filter, user set the filtering to (allOccurences[0] == 'Rouelle 5') 
+2026-07-19 14:05:10.943269    In advanced filter, user set the human-visible filtering to motif égal à Rouelle 5 
+2026-07-19 14:05:10.943516    Translation key advFilternot found
+2026-07-19 14:05:14.946991    In force die type popup, user clicked on QLabel Rouelle 5
+2026-07-19 14:05:20.446411    In force die type popup, user clicked on QLabel Rouelle 4
+2026-07-19 14:05:26.966345    In force die type popup, user clicked on QLabel Rouelle 19
+2026-07-19 14:05:33.351722    In force die type popup, user clicked on QLabel Rouelle 5
+2026-07-19 14:05:35.728017    In force die type popup, user clicked on QLabel Rouelle 4
+2026-07-19 14:05:42.667705    In force die type popup, user clicked on QLabel Rouelle 1
+2026-07-19 14:05:51.428289    In force die type popup, user clicked on QLabel Rouelle 2
+2026-07-19 14:05:55.281565    In force die type popup, user clicked on QLabel Rouelle 1
+2026-07-19 14:06:03.018580    In advanced filter, user set the filtering to (allOccurences[0] == 'Rouelle 4') 
+2026-07-19 14:06:03.019304    In advanced filter, user set the human-visible filtering to motif égal à Rouelle 4 
+2026-07-19 14:06:03.019719    Translation key advFilternot found
+2026-07-19 14:06:20.819114    In advanced filter, user set the filtering to (allOccurences[11] == 'Aude') 
+2026-07-19 14:06:20.820542    In advanced filter, user set the human-visible filtering to departement égal à Aude 
+2026-07-19 14:06:20.821107    Translation key advFilternot found
+2026-07-19 14:11:41.287722    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 14:11:47.100242    In advanced filter, user set the filtering to (allOccurences[0] == 'Rouelle 1') 
+2026-07-19 14:11:47.100779    In advanced filter, user set the human-visible filtering to motif égal à Rouelle 1 
+2026-07-19 14:11:47.101072    Translation key advFilternot found
+2026-07-19 14:11:58.955947    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 14:12:07.991084    In advanced filter, user set the filtering to (allOccurences[29] == 'Rouelle') 
+2026-07-19 14:12:07.991725    In advanced filter, user set the human-visible filtering to famille égal à Rouelle 
+2026-07-19 14:12:07.992329    Translation key advFilternot found
+2026-07-19 14:12:21.851341    Font file OpenDyslexic-Bold.otf loaded.
+2026-07-19 14:12:23.872768    In force die type popup, user clicked on QLabel Rouelle 1

@@ -352,6 +352,9 @@
     "en": "Choose a die number →"
     "fr": "Choisissez un nombre →"
 
+"advancedSearch":
+    "en": "Advanced search function →"
+    "fr": "Recherche avancée →"
 
 "alreadyFound":
     "en": "Already identified in:"
@@ -361,10 +364,37 @@
     "en": "Refresh source files"
     "fr": "Mettre à jour fichiers source"
 
-"okMsg":
-"en": "OK"
-"fr": "Klar"
+"OK":
+    "en": "OK"
+    "fr": "OK"
 
+"refresh":
+    "en": "Refresh source files"
+    "fr": "Mettre à jour fichiers source"
+
+"addCond":
+    "en": "Add condition"
+    "fr": "Ajouter règle"
+
+"eq":
+    "en": "equals to"
+    "fr": "égal à"
+
+"diff":
+    "en": "different from"
+    "fr": "n'est pas égal à"
+
+"and":
+    "en": "and"
+    "fr": "et"
+
+"or":
+    "en": "or"
+    "fr": "ou"
+
+"okMsg":
+    "en": "OK"
+    "fr": "Klar"
 
 "okMsg":
     "en": "OK"

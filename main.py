@@ -5,7 +5,8 @@ from PyQt5.QtCore import Qt
 import sys, os, csv
 import pandas as pd
 from pyproj import CRS, Transformer
-from force_sherd import ForceTypePopup
+from simple_filter import ForceTypePopup
+from advanced_filter import FilterBuilder
 import ast
 from datetime import datetime
 from translator import tr
@@ -66,7 +67,7 @@ def writeLogs(stringToLog): #will handle most of the logging
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        
+        self.setWindowTitle("Sherd result viewer")
         self.code = "9999" #UID of current die code
         
         central = QWidget()
@@ -135,22 +136,32 @@ class MainWindow(QMainWindow):
         self.details.setText(detailTxt)
         self.details.setStyleSheet("font: 18pt")
         
-        alreadyFound = QLabel(self)
-        alreadyFound.setText(tr("alreadyFound"))
-        alreadyFound.setStyleSheet("font: 14pt")
+        self.alreadyFound = QLabel(self)
+        self.alreadyFound.setText(tr("alreadyFound"))
+        self.alreadyFound.setStyleSheet("font: 14pt")
         
-        self.showTypes = QPushButton(self)
+        self.basicFilter = QPushButton(self)
         typesIcon = QPixmap("resources/media/magnifier.png")
-        self.showTypes.setIcon(QIcon(typesIcon))
-        self.showTypes.clicked.connect(self.force_finder)
+        self.basicFilter.setIcon(QIcon(typesIcon))
+        self.basicFilter.clicked.connect(self.force_finder)
+
+        self.advancedFilter = QPushButton(self)
+        advancedSearchIcon = QPixmap("resources/media/brain.png")
+        self.advancedFilter.setIcon(QIcon(advancedSearchIcon))
+        self.advancedFilter.clicked.connect(self.advanced_filter)
         
-        self.viewedType = QLabel(self)
-        self.viewedType.setText(tr("chooseRight"))
+        self.explainFilter = QLabel(self)
+        self.explainFilter.setText(tr("chooseRight"))
+
+        self.explainAdvancedFilter = QLabel(self)
+        self.explainAdvancedFilter.setText(tr("advancedSearch"))
         
         middleTopLayout.addWidget(self.details, 2, 0)
-        middleTopLayout.addWidget(alreadyFound, 3, 0)
-        middleTopLayout.addWidget(self.showTypes, 0, 1)
-        middleTopLayout.addWidget(self.viewedType, 0, 0)
+        middleTopLayout.addWidget(self.alreadyFound, 3, 0)
+        middleTopLayout.addWidget(self.basicFilter, 0, 2)
+        middleTopLayout.addWidget(self.advancedFilter, 1, 2)
+        middleTopLayout.addWidget(self.explainFilter, 0, 1)
+        middleTopLayout.addWidget(self.explainAdvancedFilter, 1, 1)
         
         self.layout.addLayout(middleTopLayout, 0, 1)
         self.licensePopup = None #additional argument for child window (popups) that displays the license
@@ -159,7 +170,7 @@ class MainWindow(QMainWindow):
         self.update_layout(self.code)
 
 
-    def update_layout(self, dieCode):
+    def update_layout(self, dieCode, advFilter=None):
         #clear tableLayout
         while self.tableLayout.count():
             item = self.tableLayout.takeAt(0)
@@ -169,7 +180,7 @@ class MainWindow(QMainWindow):
         self.view.clear_markers()
         self.view.recenter_map()
 
-        foundOccurences = mergeOccurences(dieCode)
+        foundOccurences = mergeOccurences(dieCode, advFilter)
         numOcc = len(foundOccurences)
 
         uniqueLambert = list({(x[12], x[13], x[14]) for x in foundOccurences})
@@ -193,6 +204,9 @@ class MainWindow(QMainWindow):
 
     def force_finder(self): #the user clicks on the magnifier
         self.popupForceType = Force_Type_Class(self)
+
+    def advanced_filter(self): #the user clicks on the brain
+        self.popupAdvancedFilter = Advanced_Search_Class(self)
         
         
     def change_view(self, newCat, newNum, newType):
@@ -237,9 +251,26 @@ class Force_Type_Class(QWidget):
     def clicked(self, clickedName, clickedCat, clickedNum, clickedId): #the arguments are the actual name and # of die type actual type
         #print(clickedCat, clickedNum, clickedId[3:])
         writeLogs("    In force die type popup, user clicked on QLabel "+clickedCat+" "+str(clickedNum)+"\n")
-        self.parent.viewedType.setText(clickedCat+ " " +str(clickedNum))
+        self.parent.explainFilter.setText(clickedCat+ " " +str(clickedNum))
         self.parent.change_view(clickedCat, clickedNum, clickedId[3:]) #the first 3 chars describe the txt/pic status of clicked item, irrelevant here
         self.ui.close()
+
+
+class Advanced_Search_Class(QWidget): 
+    def __init__(self, parent):
+        super().__init__()
+        self.parent = parent
+        self.ui = FilterBuilder()
+        self.ui.filterMessage.connect(self.clicked)
+        self.ui.show()
+
+    def clicked(self, expr, disp): #the arguments are the actual name and # of die type actual type
+        writeLogs("    In advanced filter, user set the filtering to "+expr+" \n")
+        writeLogs("    In advanced filter, user set the human-visible filtering to "+disp+" \n")
+        self.parent.details.setText(tr("advFilter")+ " : " +str(disp))
+        self.parent.update_layout("9999", expr)
+        self.ui.close()
+
 
 class Theme_Popup():
     def __init__(self):
@@ -263,9 +294,9 @@ class License_Popup(QWidget):
         self.show()
 
 
-def mergeOccurences(dieCode):
+def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCode; however, if an advanced filter is there, use the advanced filter instead
     global allOccurences
-    if allOccurences.empty: #to save some processing time, we only repopulate the 
+    if allOccurences.empty: #to save some processing time, we only populate the DF once and keep it as global
         lFiles = []
         for fileName in os.listdir(): #find the final_ouput files
             if fileName.endswith("_Final_Output.csv"):
@@ -277,8 +308,13 @@ def mergeOccurences(dieCode):
             unmerged.append(frame)
             allOccurences = pd.concat(unmerged, ignore_index=True) #TODO confirm whether ignore index should be true or fales; depending on the header status
     #print(allOccurences)
-    filteredDf = allOccurences.loc[(allOccurences.iloc[:,27]==dieCode.split("/")[-1])] 
-    filteredDf.fillna('', inplace=True)
+    print(advFilter)
+    if advFilter:
+        filteredDf = allOccurences.loc[eval(advFilter)]
+        filteredDf.fillna('', inplace=True)
+    else:
+        filteredDf = allOccurences.loc[(allOccurences.iloc[:,27]==dieCode.split("/")[-1])] 
+        filteredDf.fillna('', inplace=True)
     #print(filteredDf)
     return(filteredDf.to_records(index=False).tolist())
 
