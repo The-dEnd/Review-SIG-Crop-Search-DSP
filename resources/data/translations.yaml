@@ -368,9 +368,9 @@
     "en": "OK"
     "fr": "OK"
 
-"refresh":
-    "en": "Refresh source files"
-    "fr": "Mettre à jour fichiers source"
+"advFilter":
+    "en": "Advanced search:"
+    "fr": "Recherche avancée:"
 
 "addCond":
     "en": "Add condition"
@@ -392,9 +392,9 @@
     "en": "or"
     "fr": "ou"
 
-"okMsg":
-    "en": "OK"
-    "fr": "Klar"
+"reset":
+    "en": "Reset"
+    "fr": "Réinit."
 
 "okMsg":
     "en": "OK"

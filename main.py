@@ -343,7 +343,7 @@ if __name__ == "__main__":
     window = MainWindow()
     window.show()
 
-    sys.exit(app.exec_())
+    sys.exit(app.exec_()) #TODO on app exit, remove the tmp_session.json file
 '''
 app = QApplication(sys.argv)
 viewer = MapView("tiles")

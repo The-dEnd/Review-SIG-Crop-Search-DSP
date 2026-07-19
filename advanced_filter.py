@@ -6,7 +6,7 @@ from PyQt5.QtWidgets import (
 from translator import tr
 from PyQt5.QtCore import Qt, pyqtSignal
 from PyQt5.QtGui import QIcon
-import sys
+import sys, os, json
 
 
 OPERATORS = {
@@ -39,10 +39,10 @@ columns = [
 ]
 
 COLUMN_INDICES = { #indexes of CSV columns
-    "motif": 0,
-    "departement": 11,
-    "commune":12,
-    "famille": 29,
+    "motif": 27,
+    "departement": 9,
+    "commune":10,
+    "famille": 4,
 }
 
 columns = list(COLUMN_INDICES.keys())
@@ -50,8 +50,10 @@ columns = list(COLUMN_INDICES.keys())
 firstConnector = True #check whether this is the first condition or not
 
 
+SESSION_FILE = "tmp_session.json" #file that will store a cache of the advanced search status
+
 class FilterRow(QWidget): #one row of condition
-    def __init__(self, first=False):
+    def __init__(self):
         super().__init__()
         global columns, firstConnector
 
@@ -59,14 +61,16 @@ class FilterRow(QWidget): #one row of condition
 
         self.connector = QComboBox()
         self.connector.addItems(["AND", "OR"])
-        self.connector.setEnabled(not first)
+        
         if firstConnector:
             self.connector.setVisible(False)
             emptyBox = QLabel('                 ')
             layout.addWidget(emptyBox)
             firstConnector = False
+            self.has_connector = False
         else:
             layout.addWidget(self.connector)
+            self.has_connector = True
 
         #self.not_box = QCheckBox("NOT")
 
@@ -80,7 +84,7 @@ class FilterRow(QWidget): #one row of condition
 
         remove_btn = QPushButton("X")
         search_button = QPushButton()
-        search_button.setIcon(QIcon("resources/media/magnifier.png")) #TODO handle clicks on search button (call simple filter)
+        search_button.setIcon(QIcon("resources/media/magnifier.png")) #TODO handle clicks on search button (for sherds open the simple filters, for other make a basic selection on df.colum.unique)
 
         
         #layout.addWidget(self.not_box)
@@ -124,15 +128,35 @@ class FilterRow(QWidget): #one row of condition
             f"{self.value.text()}"
         )
         return expr
+        
+    def to_dict(self): #prepares current row to be saved
+        return {
+            "connector": self.connector.currentText() if self.has_connector else None,
+            "column": self.column.currentText(),
+            "operator": self.operator.currentText(),
+            "value": self.value.text(),
+        }
+
+    def set_data(self, column=None, operator=None, value=None, connector=None): #loads JSON line to a filter line
+        #restore this row's widgets from a previously saved dict
+        if column is not None and column in columns:
+            self.column.setCurrentText(column)
+        if operator is not None and operator in OPERATORS:
+            self.operator.setCurrentText(operator)
+        if value is not None:
+            self.value.setText(value)
+        if connector is not None and self.has_connector:
+            self.connector.setCurrentText(connector)
+
 
 
 class FilterBuilder(QDialog): #the class that will build the hole filtering
     filterMessage = pyqtSignal(str, str) #message sent to parent when clicked
     def __init__(self):
         super().__init__()
-        global columns
-        self.setWindowTitle("Advanced Filter")
-
+        global columns, firstConnector
+        self.setWindowTitle("Advanced Filter; AND has priority over OR")
+        firstConnector = True #reset the counter of rows, if the user reopens the filter
         self.rows = []
 
         self.layout = QVBoxLayout(self)
@@ -146,16 +170,20 @@ class FilterBuilder(QDialog): #the class that will build the hole filtering
         self.layout.addWidget(add_btn)
         self.layout.addWidget(ok_btn)
 
-        add_btn.clicked.connect(
-            lambda: self.add_row(first=len(self.rows) == 0)
-        )
+        add_btn.clicked.connect(lambda: self.add_row())
         ok_btn.clicked.connect(self.validate_filter)
 
-        self.add_row(first=True)
+        
+        
+        session = self.load_session()
+        if session:
+            self.restore_session(session)
+        else:
+            self.add_row()
 
-    def add_row(self, first=False):
+    def add_row(self):
         global columns
-        row = FilterRow(first=first)
+        row = FilterRow()
 
         row.remove_btn.clicked.connect(
             lambda: self.remove_row(row)
@@ -196,9 +224,49 @@ class FilterBuilder(QDialog): #the class that will build the hole filtering
 
         return txt
 
+    def reset_filter(self): #reset the view to one empty row
+        global firstConnector
+        for row in list(self.rows):
+            self.rows.remove(row)
+            row.deleteLater()
+
+        firstConnector = True
+        self.add_row()
+        clear_session_file() #empty cache
+
+    def save_session(self): #cache the current filter so it can be restored next time the dialog opens
+        data = [row.to_dict() for row in self.rows]
+        try:
+            with open(SESSION_FILE, "w", encoding="utf-8") as f:
+                json.dump(data, f)
+        except OSError:
+            pass #non-critical: if we can't write the cache, just skip it
+
+    def load_session(self): #returns the cached filter as a list of dicts, or None if there isn't one
+        if not os.path.exists(SESSION_FILE):
+            return None
+        try:
+            with open(SESSION_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return None
+
+    def restore_session(self, data):
+        for i, row_data in enumerate(data):
+            self.add_row()
+            self.rows[-1].set_data(
+                column=row_data.get("column"),
+                operator=row_data.get("operator"),
+                value=row_data.get("value"),
+                connector=row_data.get("connector"),
+            )
+
+
+
     def validate_filter(self):
         expr = self.build_expression()
         display = self.build_display()
+        self.save_session()
         self.filterMessage.emit(expr, display)
         '''QMessageBox.information(
             self,
