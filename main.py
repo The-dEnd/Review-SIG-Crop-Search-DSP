@@ -8,8 +8,8 @@ from pyproj import CRS, Transformer
 from simple_filter import ForceTypePopup
 from advanced_filter import FilterBuilder
 import ast
-from datetime import datetime
 from translator import tr
+from logger import writeLogs
 from license_popup import Ui_licenseDialog
 from theme_popup import Ui_themeDialog
 
@@ -39,7 +39,6 @@ with open("resources/data/sizes.conf", "r") as sizeFile: #adding the sizes to be
 
 
 
-#TODO replace the output file with finalFile
 
 def LambertToGPS(x,y,z):
     # Define CRS: Lambert-93 (EPSG:2154) → WGS84 (EPSG:4326)
@@ -50,18 +49,7 @@ def LambertToGPS(x,y,z):
     return(lat,lon)
 
 
-def writeLogs(stringToLog): #will handle most of the logging
-    global alternativeLogFile
-    try:
-        with open("logs.txt", "a") as logFile:
-            logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+stringToLog)
-    except: #if there is an error with the normal log file
-        if alternativeLogFile == "": #create the alternative log file if it doesn't exist already
-            alternativeLogFile = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"logs.txt"
-            with open(alternativeLogFile, "w") as logFile:
-                logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"Error writing to main file (to be investigated); resorting to alternative logFile")
-        with open(alternativeLogFile, "a") as logFile:
-            logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+stringToLog)
+
 
 
 class MainWindow(QMainWindow):
@@ -267,7 +255,7 @@ class Advanced_Search_Class(QWidget):
     def clicked(self, expr, disp): #the arguments are the actual name and # of die type actual type
         writeLogs("    In advanced filter, user set the filtering to "+expr+" \n")
         writeLogs("    In advanced filter, user set the human-visible filtering to "+disp+" \n")
-        self.parent.details.setText(tr("advFilter")+ " : " +str(disp))
+        self.parent.details.setText(tr("advFilter")+str(disp))
         self.parent.update_layout("9999", expr)
         self.ui.close()
 
@@ -328,10 +316,10 @@ def loadFonts(): #loads all non-standard fonts in the correct directory, before 
             font_id = QFontDatabase.addApplicationFont("resources/styles/fonts/"+font_file)
             if font_id == -1:
                 with open("logs.txt", "a") as logFile:
-                        logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"    Font file "+font_file+" did not load correctly.\n")
+                        writeLogs("    Font file "+font_file+" did not load correctly.\n")
             else:
                 with open("logs.txt", "a") as logFile:
-                        logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"    Font file "+font_file+" loaded.\n")
+                        writeLogs("    Font file "+font_file+" loaded.\n")
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)

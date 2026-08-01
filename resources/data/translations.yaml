@@ -396,6 +396,18 @@
     "en": "Reset"
     "fr": "Réinit."
 
+"pattern":
+    "en": "Pattern"
+    "fr": "Motif"
+
+"fam":
+    "en": "Family"
+    "fr": "Famille"
+
+"okMsg":
+    "en": "OK"
+    "fr": "Klar"
+
 "okMsg":
     "en": "OK"
     "fr": "Klar"

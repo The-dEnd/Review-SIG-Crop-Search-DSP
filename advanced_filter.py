@@ -4,6 +4,8 @@ from PyQt5.QtWidgets import (
     QLabel, QDialog, QMessageBox
 )
 from translator import tr
+from simple_filter import ForceTypePopup
+from logger import writeLogs
 from PyQt5.QtCore import Qt, pyqtSignal
 from PyQt5.QtGui import QIcon
 import sys, os, json
@@ -31,21 +33,16 @@ DISPLAY_OPERATORS = {
     "contains": "∋",
 }'''
 
-columns = [
-    "motif",
-    "departement",
-    "commune",
-    "famille"
-]
+
 
 COLUMN_INDICES = { #indexes of CSV columns
-    "motif": 27,
-    "departement": 9,
-    "commune":10,
-    "famille": 4,
+    tr("pattern"): 27,
+    tr("dpt"): 9,
+    tr("city"):10,
+    tr("fam"): 4,
 }
 
-columns = list(COLUMN_INDICES.keys())
+columns = [x for x in COLUMN_INDICES]
 
 firstConnector = True #check whether this is the first condition or not
 
@@ -85,6 +82,7 @@ class FilterRow(QWidget): #one row of condition
         remove_btn = QPushButton("X")
         search_button = QPushButton()
         search_button.setIcon(QIcon("resources/media/magnifier.png")) #TODO handle clicks on search button (for sherds open the simple filters, for other make a basic selection on df.colum.unique)
+        search_button.clicked.connect(self.force_finder)
 
         
         #layout.addWidget(self.not_box)
@@ -149,6 +147,11 @@ class FilterRow(QWidget): #one row of condition
             self.connector.setCurrentText(connector)
 
 
+    def force_finder(self): #the user clicks on the magnifier
+        if self.column.currentText() == tr("pattern"):
+            self.popupForceType = Force_Type_Class(self)
+        else:
+            print("TODO")
 
 class FilterBuilder(QDialog): #the class that will build the hole filtering
     filterMessage = pyqtSignal(str, str) #message sent to parent when clicked
@@ -181,6 +184,7 @@ class FilterBuilder(QDialog): #the class that will build the hole filtering
         else:
             self.add_row()
 
+
     def add_row(self):
         global columns
         row = FilterRow()
@@ -192,16 +196,17 @@ class FilterBuilder(QDialog): #the class that will build the hole filtering
         self.rows.append(row)
         self.rows_container.addWidget(row)
 
+
     def remove_row(self, row):
         self.rows.remove(row)
         row.deleteLater()
+
 
     def build_expression(self): #parses the set filter to a machine-readable (for Pandas DF) filter
         if not self.rows:
             return ""
 
         expr = self.rows[0].expression()
-
         for row in self.rows[1:]:
             connector = row.connector.currentText()
 
@@ -219,7 +224,7 @@ class FilterBuilder(QDialog): #the class that will build the hole filtering
         txt = self.rows[0].display_expression()
 
         for row in self.rows[1:]:
-            txt += f" {tr(row.connector.currentText().lower())} \n"
+            txt += f" {tr(row.connector.currentText().lower())} \n"#add a newline after each expression,  to keep it readable
             txt += row.display_expression()
 
         return txt
@@ -236,6 +241,7 @@ class FilterBuilder(QDialog): #the class that will build the hole filtering
 
     def save_session(self): #cache the current filter so it can be restored next time the dialog opens
         data = [row.to_dict() for row in self.rows]
+        writeLogs("    Session saved: "+str(data)+"\n")
         try:
             with open(SESSION_FILE, "w", encoding="utf-8") as f:
                 json.dump(data, f)
@@ -252,6 +258,7 @@ class FilterBuilder(QDialog): #the class that will build the hole filtering
             return None
 
     def restore_session(self, data):
+        writeLogs("    Session loading: "+str(data)+"\n")
         for i, row_data in enumerate(data):
             self.add_row()
             self.rows[-1].set_data(
@@ -260,7 +267,6 @@ class FilterBuilder(QDialog): #the class that will build the hole filtering
                 value=row_data.get("value"),
                 connector=row_data.get("connector"),
             )
-
 
 
     def validate_filter(self):
@@ -276,6 +282,25 @@ class FilterBuilder(QDialog): #the class that will build the hole filtering
 
         print(expr)
         self.accept()'''
+
+
+
+
+
+class Force_Type_Class(QWidget):
+    def __init__(self, parent):
+        super().__init__()
+        self.parent = parent
+        self.ui = ForceTypePopup(0, None)
+        self.ui.imageClicked.connect(self.clicked)
+        self.ui.show()
+
+    def clicked(self, clickedName, clickedCat, clickedNum, clickedId): #the arguments are the actual name and # of die type actual type
+        #print(clickedCat, clickedNum, clickedId[3:])
+        writeLogs("    Within advanced filter, in force die type popup, user clicked on QLabel "+clickedCat+" "+str(clickedNum)+"\n")
+        self.parent.value.setText(str(clickedId[3:])) #remove the leading txt/img
+        self.ui.close()
+
 
 '''
 if __name__ == "__main__":
