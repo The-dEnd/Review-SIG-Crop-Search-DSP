@@ -36,10 +36,10 @@ DISPLAY_OPERATORS = {
 
 
 COLUMN_INDICES = { #indexes of CSV columns
-    tr("pattern"): 27,
-    tr("dpt"): 9,
-    tr("city"):10,
-    tr("fam"): 4,
+    tr("pattern"): "UID",
+    tr("dpt"): "Departement",
+    tr("city"):"Commune",
+    tr("fam"): "Type de motif identifie",
 }
 
 columns = [x for x in COLUMN_INDICES]
@@ -108,9 +108,9 @@ class FilterRow(QWidget): #one row of condition
             value_expr = repr(val)
 
         if op == "contains":
-            expr = f"allOccurences[{col_idx}].astype(str).str.contains({value_expr})"
+            expr = f"allOccurences['{col_idx}'].astype(str).str.contains({value_expr})"
         else:
-            expr = f"(allOccurences[{col_idx}] {OPERATORS[op]} {value_expr})"
+            expr = f"(allOccurences['{col_idx}'] {OPERATORS[op]} {value_expr})"
 
         return expr
 

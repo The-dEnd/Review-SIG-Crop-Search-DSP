@@ -110,6 +110,7 @@ class ForceTypePopup(QDialog):
             oneTextMsg = ClickQLabel(self.scrollAreaWidgetContents)
             oneTextMsg.setText(addSize(strCategory+" "+str(numSubCat),fullNum))
             oneTextMsg.setObjectName("txt"+str(fullNum))
+            oneTextMsg.setAlignment(QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter)
             oneTextMsg.clicked.connect(self.handle_click)
             onePicMsg = ClickQLabel(self.scrollAreaWidgetContents)
             onePicMsg.setPixmap(QtGui.QPixmap(oneItem))

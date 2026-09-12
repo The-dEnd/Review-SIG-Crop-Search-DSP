@@ -1,7 +1,7 @@
 from map import MapView
 from PyQt5.QtWidgets import *
 from PyQt5.QtGui import *
-from PyQt5.QtCore import Qt
+from PyQt5.QtCore import Qt, pyqtSignal
 import sys, os, csv
 import pandas as pd
 from pyproj import CRS, Transformer
@@ -49,8 +49,54 @@ def LambertToGPS(x,y,z):
     return(lat,lon)
 
 
+class ClickableImageLabel(QLabel): #picture that can be clicked to open a popup with larger picture
+    clicked = pyqtSignal(str)
+
+    def __init__(self, image_path, parent=None):
+        super().__init__(parent)
+        self.image_path = image_path
+        self.setCursor(Qt.PointingHandCursor)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self.clicked.emit(self.image_path)
+        super().mousePressEvent(event)
 
 
+class ImagePopup(QDialog):
+    def __init__(self, image_path, parent=None):
+        super().__init__(parent)
+
+        self.setWindowTitle("Image")
+        self.setMinimumSize(600, 600)
+
+
+
+        # Image
+        self.imageLabel = QLabel()
+        self.imageLabel.setAlignment(Qt.AlignCenter)
+
+        pixmap = QPixmap(image_path)
+
+        if not pixmap.isNull():
+            self.imageLabel.setPixmap(
+                pixmap.scaled(
+                    1000,
+                    1000,
+                    Qt.KeepAspectRatio,
+                    Qt.SmoothTransformation
+                )
+            )
+        else:
+            self.imageLabel.setText("🚫")
+
+
+
+        layout = QVBoxLayout()
+
+        layout.addWidget(self.imageLabel)
+
+        self.setLayout(layout)
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -168,27 +214,40 @@ class MainWindow(QMainWindow):
         self.view.clear_markers()
         self.view.recenter_map()
 
-        foundOccurences = mergeOccurences(dieCode, advFilter)
-        numOcc = len(foundOccurences)
 
+        
+        foundOccurences = mergeOccurences(dieCode, advFilter)
+
+        numOcc = len(foundOccurences)
         uniqueLambert = list({(x[12], x[13], x[14]) for x in foundOccurences})
         for coord in uniqueLambert: #add a marker to the Lambert coordinates of a site
             self.view.add_marker(LambertToGPS(coord[0], coord[1], coord[2]))
 
         for i in range(numOcc):
-            labLeft = QLabel(str(foundOccurences[i][11]+" - "+foundOccurences[i][10]+" ("+foundOccurences[i][9]+")"))
+            labLeft = QLabel(str(foundOccurences[i][10]+" - "+foundOccurences[i][9]+" ("+foundOccurences[i][8]+")"))
             labLeft.setStyleSheet("font: 14pt")
             self.tableLayout.addWidget(labLeft, i, 0)
-            labelPic = QLabel(self)
-            #print(foundOccurences[i][3])
-            aPic = QPixmap(foundOccurences[i][3])
-            aPic = aPic.scaled(100,100)
-            labelPic.setPixmap(aPic)
+
+            imagePath = foundOccurences[i][3]
+            labelPic = ClickableImageLabel(imagePath, self)
+            aPic = QPixmap(imagePath)
+            if not aPic.isNull():
+                aPic = aPic.scaled(
+                    100,
+                    100,
+                    Qt.KeepAspectRatio,
+                    Qt.SmoothTransformation
+                )
+                labelPic.setPixmap(aPic)
+                labelPic.clicked.connect(self.show_image_popup)
             self.tableLayout.addWidget(labelPic, i, 1)
-            labRight = QLabel(str("Fait "+str(foundOccurences[i][15])+" - US "+str(foundOccurences[i][16])+"\nTesson "+str(foundOccurences[i][0]))+", Décor "+str(foundOccurences[i][1]))
+            labRight = QLabel(str("Fait "+str(foundOccurences[i][15])+" - US "+str(foundOccurences[i][16])+"\nTesson "+str(foundOccurences[i][1]))+", Décor "+str(foundOccurences[i][0]))
             labRight.setStyleSheet("font: 14pt")
             self.tableLayout.addWidget(labRight, i, 2)
 
+    def show_image_popup(self, image_path):
+        self.imagePopup = ImagePopup(image_path, self)
+        self.imagePopup.exec_()
 
     def force_finder(self): #the user clicks on the magnifier
         self.popupForceType = Force_Type_Class(self)
@@ -257,6 +316,8 @@ class Advanced_Search_Class(QWidget):
         writeLogs("    In advanced filter, user set the human-visible filtering to "+disp+" \n")
         self.parent.details.setText(tr("advFilter")+str(disp))
         self.parent.update_layout("9999", expr)
+        preview = QPixmap("resources/media/empty.png")
+        self.parent.previewLab.setPixmap(preview)
         self.ui.close()
 
 
@@ -283,6 +344,7 @@ class License_Popup(QWidget):
 
 
 def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCode; however, if an advanced filter is there, use the advanced filter instead
+    #returns a deduplicated version of the data
     global allOccurences
     if allOccurences.empty: #to save some processing time, we only populate the DF once and keep it as global
         lFiles = []
@@ -290,9 +352,11 @@ def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCod
             if fileName.endswith("_Final_Output.csv"):
                 lFiles.append(fileName) #TODO handle the lack of files
         unmerged = []
+        writeLogs("    List of loaded files  "+str(lFiles)+"\n")
         for oneFile in lFiles:
-            frame = pd.read_csv(oneFile,engine="python",quoting=csv.QUOTE_MINIMAL,skip_blank_lines=True,sep=";",dtype=str, usecols=range(28), header=None)
+            frame = pd.read_csv(oneFile,engine="python",quoting=csv.QUOTE_MINIMAL,skip_blank_lines=True,sep=";",dtype=str, usecols=range(28), header=0)
             frame["filename"]=os.path.basename(oneFile)
+            frame['UID'] = frame['UID'].str.replace(r'^pic', '', regex=True)
             unmerged.append(frame)
             allOccurences = pd.concat(unmerged, ignore_index=True) #TODO confirm whether ignore index should be true or fales; depending on the header status
     #print(allOccurences)
@@ -304,6 +368,9 @@ def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCod
         filteredDf = allOccurences.loc[(allOccurences.iloc[:,27]==dieCode.split("/")[-1])] 
         filteredDf.fillna('', inplace=True)
     #print(filteredDf)
+    
+    filteredDf = filteredDf.drop_duplicates(subset=["UID", "Nom photo", "Numero de fait", "Numero d'US", "Lambert-X", "Lambert-Y", "Lambert-Z"])
+    
     return(filteredDf.to_records(index=False).tolist())
 
 def loadStylesheet(theme): #loads a QSS file, for a theme, e.g. dark/light
@@ -321,10 +388,31 @@ def loadFonts(): #loads all non-standard fonts in the correct directory, before 
                 with open("logs.txt", "a") as logFile:
                         writeLogs("    Font file "+font_file+" loaded.\n")
 
+def cleanLogs():#stores a backup of the last 3 sessions, removes the previous sessions, and frees space for current session logs
+    #the existing log files are "log.txt" for current session, and the 3 older "logs.txt.old", "logs.txt.older" and "logs.txt.oldest" files for the 3 previous sessions
+    #removal of old logs after 3 sessions aims at reducing the impact of storage growth due to abusive logging
+    try:
+        os.remove("logs.txt.oldest")
+    except:
+        pass
+    try:
+        os.rename("logs.txt.older", "logs.txt.oldest")
+    except:
+        pass
+    try:
+        os.rename("logs.txt.old", "logs.txt.older")
+    except:
+        pass
+    try:
+        os.rename("logs.txt", "logs.txt.old")
+    except:
+        pass
+
 if __name__ == "__main__":
     app = QApplication(sys.argv)
 
     loadFonts()
+    cleanLogs()
     with open("resources/data/theme.conf", "r") as themeFile:
         app.setStyleSheet(loadStylesheet(themeFile.readline())) #set the initial theme to the saved theme
 
