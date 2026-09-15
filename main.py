@@ -332,6 +332,7 @@ class Theme_Popup():
         writeLogs("    Theme has been set to  "+str(theme)+"\n")
         with open("resources/data/theme.conf", "w") as themeFile:
             themeFile.write(theme) #change default theme
+        cleanLogs()
         app = QApplication.instance()
         app.setStyleSheet(loadStylesheet(theme))
 
@@ -342,6 +343,13 @@ class License_Popup(QWidget):
         self.ui.setupUi(self,)
         self.show()
 
+def basicWarning(txt):
+    msg = QMessageBox()
+    msg.setIcon(QMessageBox.Warning)
+    msg.setText(txt)
+    msg.setWindowTitle("Information")
+    msg.setStandardButtons(QMessageBox.Ok)  # Adds an "Ok" button
+    msg.exec_()  # Show the message box
 
 def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCode; however, if an advanced filter is there, use the advanced filter instead
     #returns a deduplicated version of the data
@@ -350,7 +358,10 @@ def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCod
         lFiles = []
         for fileName in os.listdir(): #find the final_ouput files
             if fileName.endswith("_Final_Output.csv"):
-                lFiles.append(fileName) #TODO handle the lack of files
+                lFiles.append(fileName)
+        if len(lFiles) == 0:
+            basicWarning(tr("noFiles"))
+            sys.exit()
         unmerged = []
         writeLogs("    List of loaded files  "+str(lFiles)+"\n")
         for oneFile in lFiles:
@@ -360,7 +371,7 @@ def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCod
             unmerged.append(frame)
             allOccurences = pd.concat(unmerged, ignore_index=True) #TODO confirm whether ignore index should be true or fales; depending on the header status
     #print(allOccurences)
-    print(advFilter)
+    #print(advFilter)
     if advFilter:
         filteredDf = allOccurences.loc[eval(advFilter)]
         filteredDf.fillna('', inplace=True)
@@ -409,7 +420,12 @@ def cleanLogs():#stores a backup of the last 3 sessions, removes the previous se
         pass
 
 if __name__ == "__main__":
+    if sys.platform == "win32":
+        import ctypes
+        myappid = "lascravieros.cataloguepoincons.1.0"  #application ID, for the Windows icon to show up
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
     app = QApplication(sys.argv)
+    app.setWindowIcon(QIcon("resources/media/icon.ico")) 
 
     loadFonts()
     cleanLogs()
