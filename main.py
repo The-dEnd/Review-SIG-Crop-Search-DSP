@@ -225,7 +225,7 @@ class MainWindow(QMainWindow):
         self.view.recenter_map()
 
         for i in range(numOcc):
-            labLeft = QLabel(str(foundOccurences[i][10]+" - "+foundOccurences[i][9]+" ("+foundOccurences[i][8]+")"))
+            labLeft = QLabel(str(foundOccurences[i][11]+" - "+foundOccurences[i][10]+" ("+foundOccurences[i][8]+")"))
             labLeft.setStyleSheet("font: 14pt")
             self.tableLayout.addWidget(labLeft, i, 0)
 
