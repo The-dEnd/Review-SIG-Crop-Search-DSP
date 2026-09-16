@@ -6,6 +6,7 @@ Cette application a été développée par l'équipe de Las Cravieros (M. Huart,
 
 Un outil destiné à inventorier des occurences de poinçons originaires de plusieurs lieux, et invientoriés via l'outil [Crop Search DSP](https://github.com/The-dEnd/Crop-Search-DSP).
 
+![screenshot](https://github.com/The-dEnd/Review-Crop-Search-DSP/blob/master/screenshot.jpg)
 
 **Si vous souhaitez utiliser l'outil "tel quel" sans changer le code source (pour Windows), téléchargez la dernière version disponible "Revue_poincons.7z" [ici](https://github.com/The-dEnd/Review-Crop-Search-DSP/releases/latest), et dézipez la. Ensuite, double cliquez sur le fichier exécutable avec un logo de "roue aplatie".**
 
@@ -23,12 +24,13 @@ This application was developed by Las Cravieros team (M. Huart, B. Favennec, C. 
 
 <img src="https://github.com/The-dEnd/Crop-Search-DSP/blob/master/logo_lascrav.jpg" width="200" />
 
-A tool aiming at listing occurences of dies found at multiple locations, and processed via the [Crop Search DSP](https://github.com/The-dEnd/Crop-Search-DSP) tool.
+A tool aiming to list occurences of dies found at multiple locations, and processed via the [Crop Search DSP](https://github.com/The-dEnd/Crop-Search-DSP) tool.
 
+![screenshot](https://github.com/The-dEnd/Review-Crop-Search-DSP/blob/master/screenshot.jpg)
 
 **If you want to download the tool without changing the source code (Windows only), download the latest release "Revue_poincons.7z" [here](https://github.com/The-dEnd/Review-Crop-Search-DSP/releases/latest), and unzip it. Then double click on the .exe file with a "flat tyre".**
 
-If you want to edit the code, you will need Python (the tool runs on 3.14, but other versions should be compatible) and the libraries listed in requirements.txt
+If you want to edit the code, you will need Python (the tool runs on 3.14, but other versions should work) and the libraries listed in requirements.txt
 
 If you spot a bug, or require assistance to adapt the script to your needs, please reach out to:
 ⅿａхіⅿе.hսａгt60@ⅼａροѕtе.ոеt
