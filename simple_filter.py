@@ -90,6 +90,7 @@ class ForceTypePopup(QDialog):
         main_layout.addWidget(self.searchBar)
         main_layout.addWidget(scrollArea)
         self.setLayout(main_layout)
+        self.searchBar.setFocus()
 
 
     def populateTable(self, lPath):
@@ -110,8 +111,8 @@ class ForceTypePopup(QDialog):
             oneTextMsg = ClickQLabel(self.scrollAreaWidgetContents)
             oneTextMsg.setText(addSize(strCategory+" "+str(numSubCat),fullNum))
             oneTextMsg.setObjectName("txt"+str(fullNum))
-            oneTextMsg.setAlignment(QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter)
             oneTextMsg.clicked.connect(self.handle_click)
+            oneTextMsg.setAlignment(QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter)
             onePicMsg = ClickQLabel(self.scrollAreaWidgetContents)
             onePicMsg.setPixmap(QtGui.QPixmap(oneItem))
             onePicMsg.setMinimumSize(QtCore.QSize(156, 156))
@@ -137,7 +138,7 @@ class ForceTypePopup(QDialog):
     def searchedText(self, text):
         global picturesPerTag
         finallPics = []
-        searchedText = unidecode(text) #replace non-ASCII chars with their ASCII equivalent, e.g. éàèç
+        searchedText = unidecode(text) #replace non-ASCII chars with their ASCII equivalent
         finalWordComplete = False #is the user still typing the final word?
         if len(searchedText)>0:
             if searchedText[-1] in [" ", ",", "."]:

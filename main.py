@@ -39,14 +39,16 @@ with open("resources/data/sizes.conf", "r") as sizeFile: #adding the sizes to be
 
 
 
+_LAMBERT93_TO_WGS84 = Transformer.from_crs(
+    CRS.from_epsg(2154), CRS.from_epsg(4326), always_xy=True
+)
 
-def LambertToGPS(x,y,z):
+def LambertToGPS(x, y, z):
     # Define CRS: Lambert-93 (EPSG:2154) → WGS84 (EPSG:4326)
-    crs_lambert93 = CRS.from_epsg(2154)
-    crs_wgs84 = CRS.from_epsg(4326)
-    transformer = Transformer.from_crs(crs_lambert93, crs_wgs84, always_xy=True)
-    lon, lat = transformer.transform(x, y)
-    return(lat,lon)
+    lon, lat = _LAMBERT93_TO_WGS84.transform(x, y)
+    return (lat, lon)
+
+
 
 
 class ClickableImageLabel(QLabel): #picture that can be clicked to open a popup with larger picture
@@ -110,7 +112,6 @@ class MainWindow(QMainWindow):
         self.layout = QGridLayout(central)
 
         self.view = MapView("resources/tiles")
-        self.view.recenter_map()
 
         self.tableLayout = QGridLayout()
 
@@ -138,9 +139,10 @@ class MainWindow(QMainWindow):
 
         self.layout.addLayout(self.tableLayout, 1, 0, 1, 3)
         self.previewLab = QLabel(self)
-        preview = QPixmap("resources/media/empty.png") #TODO manage unavailable picture
-        self.previewLab.setPixmap(preview)
+        self.previewLab.setAlignment(Qt.AlignCenter)
+        self._previewPixmap = QPixmap("resources/media/empty.png") #TODO manage unavailable picture
         self.layout.addWidget(self.previewLab, 0, 0)
+        self._update_preview_pixmap()
         
         middleTopLayout = QGridLayout()
         
@@ -211,7 +213,8 @@ class MainWindow(QMainWindow):
             if item.widget():
                 item.widget().deleteLater()
 
-        self.view.clear_markers()
+        self.view.reset_markers()
+
         foundOccurences = mergeOccurences(dieCode, advFilter)
 
         numOcc = len(foundOccurences)
@@ -260,8 +263,8 @@ class MainWindow(QMainWindow):
         detailTxt = sizeSherd.get(newType.split("/")[-1], "$").split("$")[1]+" "+newCat+" "+str(newNum)+"\nDim.: "+sizeSherd.get(newType.split("/")[-1], "$").split("$")[0]
         self.details.setText(detailTxt)
         self.update_layout(newType)
-        preview = QPixmap("resources/media/Die_types/"+newType+".png") #TODO manage unavailable picture
-        self.previewLab.setPixmap(preview)
+        self._previewPixmap = QPixmap("resources/media/Die_types/"+newType+".png") #TODO manage unavailable picture
+        self._update_preview_pixmap()
 
     def popup_license(self):#open the popup with licenses
         writeLogs("    Button \"Show license\" clicked\n")
@@ -282,7 +285,23 @@ class MainWindow(QMainWindow):
         mergeOccurences(self.code)
         self.update_layout(self.code)
 
+    def resizeEvent(self, event): #keep the die preview capped to 33% of the window width as the window is resized
+        super().resizeEvent(event)
+        self._update_preview_pixmap()
 
+    def _update_preview_pixmap(self): #(re)scale the currently-loaded preview pixmap to fit within 33% of the window width, keeping it square
+        maxSide = max(1, int(self.width() * 0.25))
+        self.previewLab.setMaximumSize(maxSide, maxSide)
+        scaled = self._previewPixmap.scaled(maxSide, maxSide, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        self.previewLab.setPixmap(scaled)
+
+    def closeEvent(self, event): #if closure
+        try:
+            os.remove("tmp_session.json")
+        except OSError:
+            pass
+
+        event.accept() # let the window close
 
 
 class Force_Type_Class(QWidget):
@@ -314,8 +333,8 @@ class Advanced_Search_Class(QWidget):
         writeLogs("    In advanced filter, user set the human-visible filtering to "+disp+" \n")
         self.parent.details.setText(tr("advFilter")+str(disp))
         self.parent.update_layout("9999", expr)
-        preview = QPixmap("resources/media/empty.png")
-        self.parent.previewLab.setPixmap(preview)
+        self.parent._previewPixmap = QPixmap("resources/media/empty.png")
+        self.parent._update_preview_pixmap()
         self.ui.close()
 
 
@@ -367,7 +386,7 @@ def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCod
             frame["filename"]=os.path.basename(oneFile)
             frame['UID'] = frame['UID'].str.replace(r'^pic', '', regex=True)
             unmerged.append(frame)
-            allOccurences = pd.concat(unmerged, ignore_index=True) #TODO confirm whether ignore index should be true or fales; depending on the header status
+            allOccurences = pd.concat(unmerged, ignore_index=True)
     #print(allOccurences)
     #print(advFilter)
     if advFilter:
@@ -433,10 +452,5 @@ if __name__ == "__main__":
     window = MainWindow()
     window.show()
 
-    sys.exit(app.exec_()) #TODO on app exit, remove the tmp_session.json file
-'''
-app = QApplication(sys.argv)
-viewer = MapView("tiles")
-viewer.resize(800,600)
-viewer.show()
-sys.exit(app.exec_())'''
+    sys.exit(app.exec_())
+

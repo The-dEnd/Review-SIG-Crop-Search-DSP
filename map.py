@@ -70,6 +70,12 @@ class MapView(QGraphicsView):
         self._markers = []
         self.load_tiles()  # load_tiles already calls scene.clear() then _draw_all_markers()
 
+    def reset_markers(self):
+        """Clear the marker list only, without reloading tiles.
+        Use this when a full reload (e.g. via recenter_map) will follow shortly after,
+        to avoid loading every tile twice."""
+        self._markers = []
+
     def _latlon_to_scene(self, lat, lon):
         """Convert lat/lon to scene coordinates (scene uses absolute tile pixel coords)."""
         px, py = self.latlon_to_pixels(lat, lon, self.zoom)
@@ -79,6 +85,18 @@ class MapView(QGraphicsView):
     def recenter_map(self):
         """Select the best zoom level and center the view to fit all markers."""
         if not self._markers:
+            # Failsafe: nothing to show, fall back to closest zoom, default (top-left) position
+            self.zoom = 9
+            self.load_tiles()
+            return
+
+        if len(self._markers) == 1:
+            # A single point has no spread to fit: just zoom all the way in on it
+            lat, lon = self._markers[0]
+            self.zoom = 9
+            self.load_tiles()
+            cx, cy = self.latlon_to_pixels(lat, lon, self.zoom)
+            self.centerOn(cx, cy)
             return
 
         #get rectangle of all coordinates
@@ -92,8 +110,7 @@ class MapView(QGraphicsView):
         vw = self.viewport().width()
         vh = self.viewport().height()
 
-
-        best_zoom = 5  # fallback to minimum
+        best_zoom = None
         for zoom in range(9, 4, -1):  # try from closest to farthest zoom
             if not self._tiles_exist(zoom):
                 continue
@@ -101,9 +118,16 @@ class MapView(QGraphicsView):
             px_max, py_max = self.latlon_to_pixels(max_lat, max_lon, zoom)
             span_x = abs(px_max - px_min)
             span_y = abs(py_max - py_min)
+            if span_x <= vw and span_y <= vh:
+                best_zoom = zoom  # tightest zoom level that still fits the viewport
+                break
 
+        if best_zoom is None:
+            # markers are too spread out to fit even at the lowest zoom (or no tiles at all)
+            self.zoom = 5
+        else:
+            self.zoom = max(5, best_zoom - 1)  #unzoom a bit, to have a better view
 
-        self.zoom = best_zoom-1 #unzoom a bit, to have a better view
         self.load_tiles()
 
         # Center on the midpoint of all markers
