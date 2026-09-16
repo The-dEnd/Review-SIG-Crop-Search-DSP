@@ -212,16 +212,14 @@ class MainWindow(QMainWindow):
                 item.widget().deleteLater()
 
         self.view.clear_markers()
-        self.view.recenter_map()
-
-
-        
         foundOccurences = mergeOccurences(dieCode, advFilter)
 
         numOcc = len(foundOccurences)
         uniqueLambert = list({(x[12], x[13], x[14]) for x in foundOccurences})
         for coord in uniqueLambert: #add a marker to the Lambert coordinates of a site
             self.view.add_marker(LambertToGPS(coord[0], coord[1], coord[2]))
+
+        self.view.recenter_map()
 
         for i in range(numOcc):
             labLeft = QLabel(str(foundOccurences[i][10]+" - "+foundOccurences[i][9]+" ("+foundOccurences[i][8]+")"))

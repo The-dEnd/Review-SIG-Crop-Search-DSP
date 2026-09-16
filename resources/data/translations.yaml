@@ -30,6 +30,10 @@
     "en": "Die #;Sherd #;Picture #;Picture name;Type of die patter;Die pattern #;Comment;Country;Region/State;District/County;City;Exact location;Lambert-X;Lambert-Y;Lambert-Z;Item # (oven, dig, ...);Stratigraphy #;CRA type;CRA #;Sherd position on the pottery;Username;X left;Y bottom;X right;Y top;ML feedback (please liaise with devs);Repeated die pattern on the same sherd?;UID"
     "fr": "Numero de decor;Numero de tesson;Numero de photo;Nom photo;Type de motif identifie;Numero de motif identifie;Commentaire;Pays;Region;Departement;Commune;Site/Lieu-dit;Lambert-X;Lambert-Y;Lambert-Z;Numero de fait;Numero d'US;Type de CRA;Numero de CRA;Position du tesson;Auteur de l'identification;X gauche;Y bas;X droite;Y haut;retex ML (communiquer aux devs);Registre décoratif répété?;UID"
 
+"noFiles":
+    "en": "No file ending with \"Final_output.csv\" detected in the application's folder. The application will now shut down..."
+    "fr": "Aucun fichier détecté ne terminant par \"_Final_output.csv\" dans le dossier de l'application. Le programme va se fermer...."
+
 "loca":
     "en": "Location"
     "fr": "Localisation"
