@@ -439,7 +439,7 @@ def cleanLogs():#stores a backup of the last 3 sessions, removes the previous se
 if __name__ == "__main__":
     if sys.platform == "win32":
         import ctypes
-        myappid = "lascravieros.cataloguepoincons.1.0"  #application ID, for the Windows icon to show up
+        myappid = "lascravieros.revuepoincons.1.0"  #application ID, for the Windows icon to show up
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
     app = QApplication(sys.argv)
     app.setWindowIcon(QIcon("resources/media/icon.ico")) 
