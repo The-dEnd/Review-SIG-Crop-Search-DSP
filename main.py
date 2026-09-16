@@ -386,7 +386,7 @@ def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCod
             frame["filename"]=os.path.basename(oneFile)
             frame['UID'] = frame['UID'].str.replace(r'^pic', '', regex=True)
             unmerged.append(frame)
-            allOccurences = pd.concat(unmerged, ignore_index=True)
+        allOccurences = pd.concat(unmerged, ignore_index=True)
     #print(allOccurences)
     #print(advFilter)
     if advFilter:
