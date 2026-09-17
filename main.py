@@ -1,7 +1,7 @@
 from map import MapView
-from PyQt5.QtWidgets import *
-from PyQt5.QtGui import *
-from PyQt5.QtCore import Qt, pyqtSignal
+from PyQt6.QtWidgets import *
+from PyQt6.QtGui import *
+from PyQt6.QtCore import Qt, pyqtSignal
 import sys, os, csv
 import pandas as pd
 from pyproj import CRS, Transformer
@@ -57,10 +57,10 @@ class ClickableImageLabel(QLabel): #picture that can be clicked to open a popup 
     def __init__(self, image_path, parent=None):
         super().__init__(parent)
         self.image_path = image_path
-        self.setCursor(Qt.PointingHandCursor)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
 
     def mousePressEvent(self, event):
-        if event.button() == Qt.LeftButton:
+        if event.button() == Qt.MouseButton.LeftButton:
             self.clicked.emit(self.image_path)
         super().mousePressEvent(event)
 
@@ -76,7 +76,7 @@ class ImagePopup(QDialog):
 
         # Image
         self.imageLabel = QLabel()
-        self.imageLabel.setAlignment(Qt.AlignCenter)
+        self.imageLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         pixmap = QPixmap(image_path)
 
@@ -85,8 +85,8 @@ class ImagePopup(QDialog):
                 pixmap.scaled(
                     1000,
                     1000,
-                    Qt.KeepAspectRatio,
-                    Qt.SmoothTransformation
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation
                 )
             )
         else:
@@ -123,7 +123,7 @@ class MainWindow(QMainWindow):
         self.OSMcopyright = QLabel(self)
         self.OSMcopyright.setText("Map © from OpenStreetMap contributors: https://www.openstreetmap.org/copyright")
         self.OSMcopyright.setStyleSheet("font: 8.5pt")
-        self.OSMcopyright.setAlignment(Qt.AlignRight | Qt.AlignTop)
+        self.OSMcopyright.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignTop)
         mapLayout.addWidget(self.OSMcopyright)
         self.layout.addLayout(mapLayout, 0, 2)
 
@@ -139,7 +139,7 @@ class MainWindow(QMainWindow):
 
         self.layout.addLayout(self.tableLayout, 1, 0, 1, 3)
         self.previewLab = QLabel(self)
-        self.previewLab.setAlignment(Qt.AlignCenter)
+        self.previewLab.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._previewPixmap = QPixmap("resources/media/empty.png") #TODO manage unavailable picture
         self.layout.addWidget(self.previewLab, 0, 0)
         self._update_preview_pixmap()
@@ -153,7 +153,7 @@ class MainWindow(QMainWindow):
         licenseButton.clicked.connect(self.popup_license)
 
         themeButton = QPushButton("theme") 
-        themeButton.setText("☀️")
+        themeButton.setText("☀")
         themeButton.clicked.connect(self.popup_theme)
 
         refreshButton = QPushButton("refresh")
@@ -236,8 +236,8 @@ class MainWindow(QMainWindow):
                 aPic = aPic.scaled(
                     100,
                     100,
-                    Qt.KeepAspectRatio,
-                    Qt.SmoothTransformation
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation
                 )
                 labelPic.setPixmap(aPic)
                 labelPic.clicked.connect(self.show_image_popup)
@@ -248,7 +248,7 @@ class MainWindow(QMainWindow):
 
     def show_image_popup(self, image_path):
         self.imagePopup = ImagePopup(image_path, self)
-        self.imagePopup.exec_()
+        self.imagePopup.exec()
 
     def force_finder(self): #the user clicks on the magnifier
         self.popupForceType = Force_Type_Class(self)
@@ -292,7 +292,7 @@ class MainWindow(QMainWindow):
     def _update_preview_pixmap(self): #(re)scale the currently-loaded preview pixmap to fit within 33% of the window width, keeping it square
         maxSide = max(1, int(self.width() * 0.25))
         self.previewLab.setMaximumSize(maxSide, maxSide)
-        scaled = self._previewPixmap.scaled(maxSide, maxSide, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        scaled = self._previewPixmap.scaled(maxSide, maxSide, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
         self.previewLab.setPixmap(scaled)
 
     def closeEvent(self, event): #if closure
@@ -343,7 +343,7 @@ class Theme_Popup():
         super().__init__()
         self.ui = Ui_themeDialog()
         self.ui.themeClicked.connect(self.clicked)
-        self.ui.exec_()
+        self.ui.exec()
 
     def clicked(self, theme): #the arguments are the actual name and # of die type actual type
         writeLogs("    Theme has been set to  "+str(theme)+"\n")
@@ -366,7 +366,7 @@ def basicWarning(txt):
     msg.setText(txt)
     msg.setWindowTitle("Information")
     msg.setStandardButtons(QMessageBox.Ok)  # Adds an "Ok" button
-    msg.exec_()  # Show the message box
+    msg.exec()  # Show the message box
 
 def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCode; however, if an advanced filter is there, use the advanced filter instead
     #returns a deduplicated version of the data
@@ -452,5 +452,5 @@ if __name__ == "__main__":
     window = MainWindow()
     window.show()
 
-    sys.exit(app.exec_())
+    sys.exit(app.exec())
 

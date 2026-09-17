@@ -1,4 +1,4 @@
 pyproj
-PyQt5
+PyQt6
 pandas
 unidecode

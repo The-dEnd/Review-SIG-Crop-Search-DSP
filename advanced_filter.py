@@ -1,4 +1,4 @@
-from PyQt5.QtWidgets import (
+from PyQt6.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QHBoxLayout,
     QPushButton, QComboBox, QLineEdit, QCheckBox,
     QLabel, QDialog, QMessageBox
@@ -6,8 +6,8 @@ from PyQt5.QtWidgets import (
 from translator import tr
 from simple_filter import ForceTypePopup
 from logger import writeLogs
-from PyQt5.QtCore import Qt, pyqtSignal
-from PyQt5.QtGui import QIcon
+from PyQt6.QtCore import Qt, pyqtSignal
+from PyQt6.QtGui import QIcon
 import sys, os, json
 
 
