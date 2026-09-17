@@ -407,10 +407,10 @@ def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCod
     #print(allOccurences)
     #print(advFilter)
     if advFilter:
-        filteredDf = allOccurences.loc[eval(advFilter)]
+        filteredDf = allOccurences.loc[eval(advFilter)].copy()
         filteredDf.fillna('', inplace=True)
     else:
-        filteredDf = allOccurences.loc[(allOccurences.iloc[:,27]==dieCode.split("/")[-1])] 
+        filteredDf = allOccurences.loc[(allOccurences.iloc[:,27]==dieCode.split("/")[-1])].copy()
         filteredDf.fillna('', inplace=True)
     #print(filteredDf)
     
