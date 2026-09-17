@@ -113,7 +113,13 @@ class MainWindow(QMainWindow):
 
         self.view = MapView("resources/tiles")
 
-        self.tableLayout = QGridLayout()
+
+
+        self.scroll_area = QScrollArea()
+        self.scroll_area.setWidgetResizable(True)
+
+        self.scroll_content = QWidget()
+        self.tableLayout = QGridLayout(self.scroll_content)
 
 
 
@@ -137,7 +143,18 @@ class MainWindow(QMainWindow):
         self.layout.setColumnStretch(1, 3)
         self.layout.setColumnStretch(2, 5)
 
-        self.layout.addLayout(self.tableLayout, 1, 0, 1, 3)
+
+
+
+
+
+        self.scroll_area.setWidget(self.scroll_content)
+        self.layout.addWidget(self.scroll_area, 1, 0, 1, 3)
+
+
+
+
+        #self.layout.addLayout(self.tableLayout, 1, 0, 1, 3)
         self.previewLab = QLabel(self)
         self.previewLab.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._previewPixmap = QPixmap("resources/media/empty.png") #TODO manage unavailable picture
