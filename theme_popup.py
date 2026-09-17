@@ -10,7 +10,7 @@ def loadStylesheet(theme): #loads a QSS file, for a theme, e.g. dark/light
         return file.read()
 
 class Ui_themeDialog(QDialog):
-    themeClicked = pyqtSignal(str, str) #messaged sent to parent when clicked
+    themeClicked = pyqtSignal(str, str) #message sent to parent when clicked
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowFlags(self.windowFlags() & ~QtCore.Qt.WindowType.WindowContextHelpButtonHint)

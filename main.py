@@ -12,6 +12,7 @@ from translator import tr
 from logger import writeLogs
 from license_popup import Ui_licenseDialog
 from theme_popup import Ui_themeDialog
+from iconColor import colorIcon, updateIcon, colorPixmap
 
 allOccurences = pd.DataFrame()
 
@@ -157,7 +158,8 @@ class MainWindow(QMainWindow):
         #self.layout.addLayout(self.tableLayout, 1, 0, 1, 3)
         self.previewLab = QLabel(self)
         self.previewLab.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self._previewPixmap = QPixmap("resources/media/empty.png") #TODO manage unavailable picture
+        palCol = self.palette().color(QPalette.ColorRole.Base)
+        self._previewPixmap = QPixmap(colorPixmap("resources/media/empty.png",palCol)) #TODO manage unavailable picture
         self.layout.addWidget(self.previewLab, 0, 0)
         self._update_preview_pixmap()
         
@@ -193,13 +195,15 @@ class MainWindow(QMainWindow):
         self.alreadyFound.setText(tr("alreadyFound"))
         self.alreadyFound.setStyleSheet("font: 14pt")
         
+        palCol2 = self.palette().color(QPalette.ColorRole.Base)
+        print(palCol2.rgb())
         self.basicFilter = QPushButton(self)
-        typesIcon = QPixmap("resources/media/magnifier.png")
-        self.basicFilter.setIcon(QIcon(typesIcon))
+        self.typesIcon = QPixmap(colorPixmap("resources/media/magnifier.png",palCol2))
+        self.basicFilter.setIcon(QIcon(self.typesIcon))
         self.basicFilter.clicked.connect(self.force_finder)
 
         self.advancedFilter = QPushButton(self)
-        advancedSearchIcon = QPixmap("resources/media/brain.png")
+        advancedSearchIcon = QPixmap(colorPixmap("resources/media/brain.png",palCol2))
         self.advancedFilter.setIcon(QIcon(advancedSearchIcon))
         self.advancedFilter.clicked.connect(self.advanced_filter)
         
@@ -219,7 +223,7 @@ class MainWindow(QMainWindow):
         self.layout.addLayout(middleTopLayout, 0, 1)
         self.licensePopup = None #additional argument for child window (popups) that displays the license
         self.themePopup = None #additional argument for child window (popups) that handles the display theme
-
+        
         self.update_layout(self.code)
 
 
@@ -263,6 +267,7 @@ class MainWindow(QMainWindow):
             labRight.setStyleSheet("font: 14pt")
             self.tableLayout.addWidget(labRight, i, 2)
 
+
     def show_image_popup(self, image_path):
         self.imagePopup = ImagePopup(image_path, self)
         self.imagePopup.exec()
@@ -293,7 +298,7 @@ class MainWindow(QMainWindow):
         
     def popup_theme(self):#open the popup with theme picker
         writeLogs("    Button \"Theme picker\" clicked\n")
-        self.themePopup = Theme_Popup()
+        self.themePopup = Theme_Popup(self)
     
     def refresh(self): #reloads all output files again, in case the user added a new one
         global allOccurences
@@ -317,10 +322,19 @@ class MainWindow(QMainWindow):
             os.remove("tmp_session.json")
         except OSError:
             pass
-
         event.accept() # let the window close
-
-
+        
+        
+    def updateIcons(self):
+        buttons = [
+            (self.basicFilter, "resources/media/magnifier.png"),
+            (self.advancedFilter, "resources/media/brain.png")
+        ]
+        for button, path in buttons:
+            updateIcon(button, path)
+        
+        
+        
 class Force_Type_Class(QWidget):
     def __init__(self, parent):
         super().__init__()
@@ -350,25 +364,27 @@ class Advanced_Search_Class(QWidget):
         writeLogs("    In advanced filter, user set the human-visible filtering to "+disp+" \n")
         self.parent.details.setText(tr("advFilter")+str(disp))
         self.parent.update_layout("9999", expr)
-        self.parent._previewPixmap = QPixmap("resources/media/empty.png")
+        self.parent._previewPixmap = QPixmap(colorIcon("resources/media/empty.png",QPalette.ColorRole.Text))
         self.parent._update_preview_pixmap()
         self.ui.close()
 
 
 class Theme_Popup():
-    def __init__(self):
+    def __init__(self, parent=None):
         super().__init__()
         self.ui = Ui_themeDialog()
         self.ui.themeClicked.connect(self.clicked)
+        self.parent = parent
         self.ui.exec()
 
-    def clicked(self, theme): #the arguments are the actual name and # of die type actual type
+    def clicked(self, theme): #change the theme
         writeLogs("    Theme has been set to  "+str(theme)+"\n")
         with open("resources/data/theme.conf", "w") as themeFile:
             themeFile.write(theme) #change default theme
         cleanLogs()
         app = QApplication.instance()
         app.setStyleSheet(loadStylesheet(theme))
+        self.parent.updateIcons()
 
 class License_Popup(QWidget):
     def __init__(self):
@@ -376,6 +392,7 @@ class License_Popup(QWidget):
         self.ui = Ui_licenseDialog()
         self.ui.setupUi(self,)
         self.show()
+
 
 def basicWarning(txt):
     msg = QMessageBox()
