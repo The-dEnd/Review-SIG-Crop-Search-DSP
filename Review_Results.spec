@@ -6,7 +6,7 @@ datas = []
 a = Analysis(
     ['main.py'],
     pathex=['.'],
-    excludes=[], 
+    excludes=['torch','torchvision','matplotlib'],
     binaries=[],
     datas=datas + [
         ('resources/', 'resources/'),

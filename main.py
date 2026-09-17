@@ -246,7 +246,7 @@ class MainWindow(QMainWindow):
         self.view.recenter_map()
 
         for i in range(numOcc):
-            labLeft = QLabel(str(foundOccurences[i][11]+" - "+foundOccurences[i][10]+" ("+foundOccurences[i][8]+")"))
+            labLeft = QLabel(str(foundOccurences[i][11]+" - "+foundOccurences[i][10]+" ("+foundOccurences[i][9]+")"))
             labLeft.setStyleSheet("font: 14pt")
             self.tableLayout.addWidget(labLeft, i, 0)
 
@@ -364,10 +364,10 @@ class Advanced_Search_Class(QWidget):
         writeLogs("    In advanced filter, user set the human-visible filtering to "+disp+" \n")
         self.parent.details.setText(tr("advFilter")+str(disp))
         self.parent.update_layout("9999", expr)
-        self.parent._previewPixmap = QPixmap(colorIcon("resources/media/empty.png",QPalette.ColorRole.Text))
+        palCol = self.palette().color(QPalette.ColorRole.Base)
+        self._previewPixmap = QPixmap(colorPixmap("resources/media/empty.png",palCol))
         self.parent._update_preview_pixmap()
         self.ui.close()
-
 
 class Theme_Popup():
     def __init__(self, parent=None):
@@ -396,10 +396,9 @@ class License_Popup(QWidget):
 
 def basicWarning(txt):
     msg = QMessageBox()
-    msg.setIcon(QMessageBox.Warning)
     msg.setText(txt)
     msg.setWindowTitle("Information")
-    msg.setStandardButtons(QMessageBox.Ok)  # Adds an "Ok" button
+    msg.setStandardButtons(QMessageBox.StandardButton.Ok)  # Adds an "Ok" button
     msg.exec()  # Show the message box
 
 def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCode; however, if an advanced filter is there, use the advanced filter instead
