@@ -2,3 +2,4 @@ pyproj
 PyQt6
 pandas
 unidecode
+pyYaml

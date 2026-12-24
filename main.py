@@ -18,7 +18,7 @@ allOccurences = pd.DataFrame()
 
 def load_preferences(): #will retrieve some custom setting from a conf file, that the users may want to change (e.g. presence of some features, colors, ...)
     config = {}
-    with open("resources/data/preferences.conf", "r", encoding="utf-8") as f:
+    with open("resources/data/preferences.conf", "r", encoding="latin-1") as f:
         for line in f:
             line = line.strip()
             if len(line)>0 and not line.startswith("#"): #not a comment or empty line
@@ -196,7 +196,7 @@ class MainWindow(QMainWindow):
         self.alreadyFound.setStyleSheet("font: 14pt")
         
         palCol2 = self.palette().color(QPalette.ColorRole.Base)
-        print(palCol2.rgb())
+        #print(palCol2.rgb())
         self.basicFilter = QPushButton(self)
         self.typesIcon = QPixmap(colorPixmap("resources/media/magnifier.png",palCol2))
         self.basicFilter.setIcon(QIcon(self.typesIcon))
@@ -291,7 +291,7 @@ class MainWindow(QMainWindow):
     def popup_license(self):#open the popup with licenses
         writeLogs("    Button \"Show license\" clicked\n")
         self.licensePopup = License_Popup()
-        with open("resources/data/licenses.conf", "r", encoding='utf-8') as license_file:
+        with open("resources/data/licenses.conf", "r", encoding='latin-1') as license_file:
             lic = license_file.read()
         self.licensePopup.ui.label.setText(lic)
         self.licensePopup.show()
@@ -415,7 +415,7 @@ def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCod
         unmerged = []
         writeLogs("    List of loaded files  "+str(lFiles)+"\n")
         for oneFile in lFiles:
-            frame = pd.read_csv(oneFile,engine="python",quoting=csv.QUOTE_MINIMAL,skip_blank_lines=True,sep=";",dtype=str, usecols=range(28), header=0)
+            frame = pd.read_csv(oneFile,engine="python",quoting=csv.QUOTE_MINIMAL,skip_blank_lines=True,sep=";",dtype=str, usecols=range(28), header=0, encoding='latin-1')
             frame["filename"]=os.path.basename(oneFile)
             frame['UID'] = frame['UID'].str.replace(r'^pic', '', regex=True)
             unmerged.append(frame)

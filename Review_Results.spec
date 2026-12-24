@@ -1,5 +1,9 @@
 # -*- mode: python ; coding: utf-8 -*-
 import os
+from PyInstaller.utils.hooks import collect_submodules, collect_data_files
+
+yaml_hiddenimports = collect_submodules('yaml')
+yaml_datas = collect_data_files('yaml')
 datas = []
 
 
@@ -8,9 +12,10 @@ a = Analysis(
     pathex=['.'],
     excludes=['torch','torchvision','matplotlib'],
     binaries=[],
+    hiddenimports=[]+yaml_hiddenimports,
     datas=datas + [
         ('resources/', 'resources/'),
-    ],
+    ]+yaml_datas,
     hooksconfig={},
     runtime_hooks=[],
     win_no_prefer_redirects=False,
