@@ -12,7 +12,7 @@ Un outil destiné à inventorier des occurences de poinçons originaires de plus
 
 Si vous voulez changer le code et faire des tests, vous devez utiliser Python (l'outil est testé sur 3.14, mais d'autres versions devraient fonctionner), et les librairies listées dans le fichier requirement.txt.
 
-Pour lancer l'outil, copiez les fichiers "*_Final_Output.csv" issus de vos sessions de revue [Crop Search DSP](https://github.com/The-dEnd/Crop-Search-DSP) dans le même dossier que l'exécutable "roue aplatie". Deux fichiers "TO_DELETE" de test sont fourni pour que vous puissiez tester l'outil sans données. Supprimez les avant de l'utiliser avec des vraies données.
+Pour lancer l'outil, copiez les fichiers "*_Final_Output.csv" issus de vos sessions de revue [Crop Search DSP](https://github.com/The-dEnd/Crop-Search-DSP) dans le même dossier que l'exécutable "roue aplatie". Deux fichiers "TO_DELETE" de test sont fourni pour que vous puissiez tester l'outil sans données. Supprimez les avant de l'utiliser avec des vraies données. Ces fichiers contiennent des rouelles 1 à 5 (reconnaissance arbitraire fictive).
 
 Si vous avez des questions, que vous repérez un problème, ou que vous avez besoin d'aide pour adapter l'outil à vos propres besoins, merci d'envoyer un mail à ⅿａхіⅿе.hսａгt60@ⅼａροѕtе.ոеt (retapez l'adresse manuellement, j'ai ajouté des caractères homoglyphiques et un copier-coller ne fonctionnera pas).
 
@@ -34,7 +34,7 @@ A tool aiming to list occurences of dies found at multiple locations, and proces
 
 If you want to edit the code, you will need Python (the tool runs on 3.14, but other versions should work) and the libraries listed in requirements.txt
 
-To run the tool, copy your "*_Final_Output.csv" output files from [Crop Search DSP](https://github.com/The-dEnd/Crop-Search-DSP) in the folder containing the "flat tyre" executable file. Two "TO_DELETE" test files are provided to try the tool without bringing your own data. Please remove them before using the tool with actual data.
+To run the tool, copy your "*_Final_Output.csv" output files from [Crop Search DSP](https://github.com/The-dEnd/Crop-Search-DSP) in the folder containing the "flat tyre" executable file. Two "TO_DELETE" test files are provided to try the tool without bringing your own data. Please remove them before using the tool with actual data. Fake data includes wheels between 1 and 5.
 
 If you spot a bug, or require assistance to adapt the script to your needs, please reach out to:
 ⅿａхіⅿе.hսａгt60@ⅼａροѕtе.ոеt
