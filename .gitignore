@@ -14,3 +14,4 @@ logs.txt.oldest
 __pycache__/map.cpython-311.pyc
 __pycache__/map.cpython-311.pyc
 venv/*
+picture_sample/*
