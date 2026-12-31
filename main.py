@@ -302,6 +302,10 @@ class MainWindow(QMainWindow):
     
     def refresh(self): #reloads all output files again, in case the user added a new one
         global allOccurences
+        folderName = QFileDialog.getExistingDirectory(self, tr("folderSelector"))
+        writeLogs("    Folder chosen: \""+folderName+"\"\n")
+        with open("resources/data/latest_repository.conf","w",encoding="utf-8") as f:
+            f.write(folderName)
         allOccurences = allOccurences.drop(allOccurences.index)
         #print(allOccurences)
         mergeOccurences(self.code)
@@ -406,9 +410,13 @@ def mergeOccurences(dieCode, advFilter=None): #by default, filters on the dieCod
     global allOccurences
     if allOccurences.empty: #to save some processing time, we only populate the DF once and keep it as global
         lFiles = []
-        for fileName in os.listdir(): #find the final_ouput files
+        with open("resources/data/latest_repository.conf","r",encoding="utf-8") as f:
+            csv_dir = f.readline()
+        if not os.path.isdir(csv_dir):
+            csv_dir = os.getcwd()
+        for fileName in os.listdir(csv_dir): #find the final_ouput files
             if fileName.endswith("_Final_Output.csv"):
-                lFiles.append(fileName)
+                lFiles.append(csv_dir+"/"+fileName)
         if len(lFiles) == 0:
             basicWarning(tr("noFiles"))
             sys.exit()

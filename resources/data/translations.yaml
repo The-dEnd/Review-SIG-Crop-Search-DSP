@@ -190,10 +190,6 @@
     "en": "Choose your preferred theme"
     "fr": "Choisissez votre thème"
 
-"pickRIG":
-    "en": "Pick a RIG Type"
-    "fr": "Sélectionnez un type de CRAV "
-
 "next":
     "en": "Next"
     "fr": "Suivant"
@@ -206,53 +202,17 @@
     "en": "Previous"
     "fr": "Précédent"
 
-"noRadio":
-    "en": "Warning, no radio button selected; please select one option."
-    "fr": "Attention: aucun choix de motif effectué; merci d'en sélectionner"
-
-"errorNoFold":
-    "en": "No selected folder, the application will now exit..."
-    "fr": "Aucun dossier sélectionné; l'application va se fermer..."
-
-"errorNoPic":
-    "en": "Selected folder does not contain JPG/PNG, application will now exit..."
-    "fr": "Le dossier sélectionné ne contient pas d'images (JPG, PNG); l'application va se fermer..."
-
-"startup1":
-    "en": "Information: Previous case(s) was/were detected; do you want to reopen one of these or start a new case?"
-    "fr": "Information: Il reste des cas d'une session précédente; voulez-vous rouvrir un de ceux-ci, ou créer un nouveau cas?"
-
-"startup2":
-    "en": " dies (dated "
-    "fr": " poinçons (dernière revue "
-
-"startup3":
-    "en": ")"
-    "fr": ")"
-
-"startupOpen":
-    "en": "Open this case"
-    "fr": "Ouvrir cette session"
-
-"startupNew":
-    "en": "New case"
-    "fr": "Nouvelle session"
-
-"nameProject":
-    "en": "Please give a name to you project. It must be short and explicit (ideally <10characters)"
-    "fr": "Veuillez nommer votre projet, avec un nom concis et identifiable (au mieux moins de 10 lettres)"
-
 "folderSelector":
-    "en": "Please select the folder that contains you pictures"
-    "fr": "Sélectionnez le dossier contenant les photos de poinçons"
+    "en": "Please select the folder that contains you CSV output"
+    "fr": "Sélectionnez le dossier contenant les résultats de l'outil Crop Search DSP"
 
 "noFalseNegTwoPoints":
     "en": "WARNING: you did not provide 2 points to frame the die pattern."
     "fr": "ATTENTION: vous devez fournir 2  points pour encadrer le motif."
 
 "mainTitle":
-    "en": "Die pattern classifying assistance"
-    "fr": "Classement motif poinçons"
+    "en": "Geographical display of dies"
+    "fr": "SIG motif poinçons"
 
 "typeNr":
     "en": "Type # here"
