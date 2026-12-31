@@ -114,15 +114,12 @@ class MainWindow(QMainWindow):
 
         self.view = MapView("resources/tiles")
 
-
-
         self.scroll_area = QScrollArea()
         self.scroll_area.setWidgetResizable(True)
 
         self.scroll_content = QWidget()
         self.tableLayout = QGridLayout(self.scroll_content)
-
-
+        self.popupForceType = None
 
         mapLayout = QVBoxLayout()
         mapLayout.addWidget(self.view)
@@ -144,16 +141,8 @@ class MainWindow(QMainWindow):
         self.layout.setColumnStretch(1, 3)
         self.layout.setColumnStretch(2, 5)
 
-
-
-
-
-
         self.scroll_area.setWidget(self.scroll_content)
         self.layout.addWidget(self.scroll_area, 1, 0, 1, 3)
-
-
-
 
         #self.layout.addLayout(self.tableLayout, 1, 0, 1, 3)
         self.previewLab = QLabel(self)
@@ -273,7 +262,13 @@ class MainWindow(QMainWindow):
         self.imagePopup.exec()
 
     def force_finder(self): #the user clicks on the magnifier
-        self.popupForceType = Force_Type_Class(self)
+        if self.popupForceType is None:
+            self.popupForceType = Force_Type_Class(self)  # slow only the first time
+        else:
+            ui = self.popupForceType.ui
+            ui.searchBar.clear()
+            ui.searchBar.setFocus()
+            ui.show()
 
     def advanced_filter(self): #the user clicks on the brain
         self.popupAdvancedFilter = Advanced_Search_Class(self)
@@ -351,8 +346,8 @@ class Force_Type_Class(QWidget):
         #print(clickedCat, clickedNum, clickedId[3:])
         writeLogs("    In force die type popup, user clicked on QLabel "+clickedCat+" "+str(clickedNum)+"\n")
         self.parent.explainFilter.setText(clickedCat+ " " +str(clickedNum))
-        self.parent.change_view(clickedCat, clickedNum, clickedId[3:]) #the first 3 chars describe the txt/pic status of clicked item, irrelevant here
         self.ui.close()
+        self.parent.change_view(clickedCat, clickedNum, clickedId[3:]) #the first 3 chars describe the txt/pic status of clicked item, irrelevant here
 
 
 class Advanced_Search_Class(QWidget): 
